@@ -16,8 +16,8 @@ cp .env.example .env   # fill in keys
 uv sync
 ```
 
-Requires ffmpeg built with `drawtext`/`libass` for captions (`brew install ffmpeg-full`).
+Exploration tools are cloned into `tools/` (git-ignored): OpenMontage, HyperFrames, claude-animation-skills. Captions are drawn by HyperFrames/Remotion in a browser, so the local ffmpeg (no drawtext/libass) is fine.
 
 ## Status
 
-Project skeleton only. First pipeline to build: faceless explainer (see research doc §2).
+Phase 0. Targets: IKEA (control) and Cloudroom (real test), unofficial spec ads, no posting yet. First videos: formats A ("what if") and B (text drama) for both. See the plan.

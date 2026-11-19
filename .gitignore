@@ -8,3 +8,5 @@ output/
 .DS_Store
 .claude/settings.local.json
 tools/
+# skill symlinks into tools/ (local only)
+.claude/skills/
