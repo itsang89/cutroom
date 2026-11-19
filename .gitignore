@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+output/
+*.mp4
+*.mp3
+*.wav
+.DS_Store
+.claude/settings.local.json
+tools/

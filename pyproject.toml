@@ -1,0 +1,6 @@
+[project]
+name = "ai-marketing-video-pipeline"
+version = "0.1.0"
+description = "Pipelines that turn a marketing brief into vertical short-form videos (Shorts/Reels)."
+requires-python = ">=3.12"
+dependencies = []
