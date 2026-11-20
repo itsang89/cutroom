@@ -21,3 +21,7 @@ Exploration tools are cloned into `tools/` (git-ignored): OpenMontage, HyperFram
 ## Status
 
 Phase 0. Targets: IKEA (control) and Cloudroom (real test), unofficial spec ads, no posting yet. First videos: formats A ("what if") and B (text drama) for both. See the plan.
+
+[Chart reel template](templates/chart-reel/README.md) builds a narrated, chart-led explainer from a JSON brief with local tools.
+
+[Market reel workflow](templates/market-reels/README.md) includes the Double Bottom and Stock Momentum examples, with local narration, animated charts, and an original stereo score.

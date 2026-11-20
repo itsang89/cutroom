@@ -1,0 +1,72 @@
+{
+  "label": "PRODUCT NOTES",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "hook": {
+    "title": "SIGN-UPS THIS WEEK",
+    "start": 58,
+    "end": 100,
+    "suffix": "",
+    "reveal": "TRY THE FIRST TASK",
+    "chart": [58, 60, 62, 61, 66, 69, 67, 72, 76, 75, 83, 89, 94, 100],
+    "narration": [
+      "A hundred people signed up. Sounds like your onboarding works, right?",
+      "Before you celebrate, check what those people actually did."
+    ]
+  },
+  "beats": [
+    {
+      "title": "FIRST ACTION",
+      "chart": "bars",
+      "labels": ["Signed up", "Started setup", "Finished a task"],
+      "values": [100, 63, 24],
+      "baseline": "100 SIGN-UPS",
+      "reveal": "24 FIRST WINS",
+      "reveal_on": "twenty-four",
+      "narration": [
+        "One. Find the first win.",
+        "Track a useful action, like finishing a task. In this example, only twenty-four people get that far.",
+        "That gap tells you where to look."
+      ]
+    },
+    {
+      "title": "TIME TO VALUE",
+      "chart": "lines",
+      "labels": ["Current setup", "Shorter setup"],
+      "values": [[0, 9, 16, 22, 31, 42, 54, 65, 70], [0, 18, 35, 51, 63, 69, 73, 76, 78]],
+      "ticks": ["DAY 0", "DAY 2", "DAY 4", "DAY 6", "DAY 8"],
+      "unit": "%",
+      "baseline": "CURRENT SETUP",
+      "reveal": "SHORTER SETUP",
+      "reveal_on": "compare",
+      "narration": [
+        "Two. Measure the wait.",
+        "Plot how long it takes to finish a task. Then compare against a shorter setup.",
+        "Watch for an earlier first win."
+      ]
+    },
+    {
+      "title": "CHECK EACH GROUP",
+      "chart": "grid",
+      "labels": ["Solo users", "Small teams", "Large teams"],
+      "columns": ["BEFORE", "AFTER"],
+      "values": [[22, 43], [29, 41], [35, 35]],
+      "unit": "%",
+      "baseline": "FIRST TASK COMPLETION",
+      "reveal": "LARGE TEAMS: +0 POINTS",
+      "reveal_on": "flat",
+      "narration": [
+        "Three. Split the results.",
+        "Compare solo users, small teams, and large teams. The average can climb while one group stays flat.",
+        "Fix the step that still blocks them."
+      ]
+    }
+  ],
+  "ending": {
+    "lead": "SAVE THIS",
+    "title": "CHECKLIST",
+    "subtitle": "Three onboarding checks",
+    "narration": ["Save these three checks for your next onboarding review."]
+  },
+  "highlights": ["hundred", "win", "wait", "compare", "flat", "save"]
+}

@@ -2,6 +2,8 @@
 
 Written 2026-11-19. Research behind it: [research-formats-tools.md](research-formats-tools.md).
 
+For the current reference-remake experiment and review history, see the [reel lab](reel-lab.md). This document records the original marketing plan.
+
 Principle: free tools first, pay only where nothing free is good enough. Explore with existing open-source studios; only build our own code for what they lack.
 
 ## Phase 0 — Decisions and setup (½–1 day)
@@ -96,6 +98,18 @@ Voice: Kokoro (free, English). Several formats (C, D, F) are music-only.
 | 0–1 | ≤ $30 (fal credits) |
 | 2 | ~$0–20, depending on how many AI-motion videos get picked |
 | Optional later | ElevenLabs ~$5/mo if free voices fail; YouTube posting service if the audit is refused |
+
+## Round 2 (2026-11-20) — formats chosen from watched shorts
+
+From [research-reels-watched.md](research-reels-watched.md). Recipes: [pipelines.md](pipelines.md), code in `templates/`.
+
+| Format | IKEA video | Self-score |
+|---|---|---|
+| A2 3D story with a twist (`templates/3d-story`) | `output/2026-11-20-A2-ikea` | 7.5 |
+| B2 voiced chat + gameplay (`templates/voiced-chat`) | `output/2026-11-20-B2-ikea` | 8 |
+| I flat-vector murder mystery (`templates/flat-mystery`) | `output/2026-11-20-I-ikea` | 7 |
+
+Next: Isaac reviews the three; winners get a Cloudroom version from the same template.
 
 ## Next session — start here
 

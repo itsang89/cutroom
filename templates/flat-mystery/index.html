@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Kurzgesagt-style flat-vector "murder mystery" explainer. Scenes key off window.CUES (timing.js, from build.py timing). -->
+<style>
+@font-face{font-family:'Poppins';font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0930}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d0930;font-family:'Poppins',sans-serif}
+svg{position:absolute;left:0;top:0}
+.cap{position:absolute;left:120px;width:840px;top:1430px;text-align:center;font:600 60px/1.15 'Poppins';color:#fff;
+  text-shadow:0 3px 0 #0b0726,0 0 18px rgba(10,5,40,.8);visibility:hidden}
+.tag{position:absolute;left:0;top:0;padding:12px 30px 16px;border-radius:20px;font:600 58px/1 'Poppins';color:#fff;white-space:nowrap;
+  box-shadow:0 8px 0 rgba(10,5,40,.35);visibility:hidden}
+.hdr{position:absolute;left:0;top:0;padding:10px 26px 12px;border-radius:14px;font:600 40px/1 'Poppins';letter-spacing:.06em;color:#fff;
+  background:#1a1240;border:4px solid #ff3d6e;white-space:nowrap;visibility:hidden}
+.stamp{position:absolute;left:0;top:0;padding:10px 34px 18px;border:12px solid;border-radius:26px;font:600 120px/1 'Poppins';letter-spacing:.04em;
+  white-space:nowrap;text-align:center;visibility:hidden}
+#disc{position:absolute;left:120px;width:840px;top:1580px;text-align:center;font:500 26px/1.3 'Poppins';color:#cfc8ff;opacity:.85;visibility:hidden}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="44.225" data-fps="30" data-width="1080" data-height="1920">
+<svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140c3f"/><stop offset="1" stop-color="#26103f"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2170"/><stop offset="1" stop-color="#352884"/></linearGradient>
+    <linearGradient id="wallLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5040b4"/><stop offset="1" stop-color="#6a56cf"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0830"/><stop offset="1" stop-color="#2a1660"/></linearGradient>
+    <radialGradient id="haze" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a1f86" stop-opacity=".5"/><stop offset="1" stop-color="#3a1f86" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#night)"/>
+  <g id="shake"><g id="stage"></g></g>
+</svg>
+<div class="stamp" id="clear1" style="color:#3cf2a0;border-color:#3cf2a0;background:rgba(12,40,30,.55)">CLEARED</div>
+<div class="stamp" id="clear2" style="color:#3cf2a0;border-color:#3cf2a0;background:rgba(12,40,30,.55)">CLEARED</div>
+<div class="stamp" id="clear3" style="color:#3cf2a0;border-color:#3cf2a0;background:rgba(12,40,30,.55)">CLEARED</div>
+<div class="stamp" id="closed" style="color:#ff3d6e;border-color:#ff3d6e;background:rgba(40,8,24,.7);font-size:150px;line-height:.95">CASE<br>CLOSED</div>
+<div id="disc">Unofficial fan-made concept · not affiliated with IKEA</div>
+<script src="timing.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+const C = window.CUES, END = window.DURATION, gsap = window.gsap;
+const tl = gsap.timeline({ paused: true });
+const root = document.getElementById('root'), stage = document.getElementById('stage');
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const G = (p, a = {}) => el('g', a, p);
+const rr = (p, x, y, w, h, r, fill, a = {}) => el('rect', { x, y, width: w, height: h, rx: r, fill, ...a }, p);
+const ci = (p, cx, cy, r, fill, a = {}) => el('circle', { cx, cy, r, fill, ...a }, p);
+const ell = (p, cx, cy, rx, ry, fill, a = {}) => el('ellipse', { cx, cy, rx, ry, fill, ...a }, p);
+const pa = (p, d, fill, a = {}) => el('path', { d, fill, ...a }, p);
+const tx = (p, x, y, s, size, fill) => { const t = el('text', { x, y, 'font-family': 'Poppins', 'font-weight': 600, 'font-size': size, fill, 'text-anchor': 'middle' }, p); t.textContent = s; return t; };
+const glow = (p, cx, cy, r, fill, op = .5) => ci(p, cx, cy, r, fill, { opacity: op, filter: 'url(#glow)' });
+let seed = 7;
+const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+let uid = 0;
+const INK = '#1a1240';
+
+// ------------------------------------------------------------- timeline helpers
+function scene(t0, t1) {
+  const g = G(stage, { style: 'display:none' });
+  tl.set(g, { display: 'inline' }, t0);
+  tl.set(g, { display: 'none' }, t1);
+  return G(g);
+}
+// camera: a = [scale, focusX, focusY] -> b, focus point lands at (540, 860); punch zooms in from a bit wider on the cut
+function camera(cam, t0, t1, a, b, punch = 1.12) {
+  const st = { p: 0, q: 0 };
+  const f = () => {
+    const p = st.p, s = (a[0] + (b[0] - a[0]) * p) * (punch + (1 - punch) * st.q);
+    const x = a[1] + (b[1] - a[1]) * p, y = a[2] + (b[2] - a[2]) * p;
+    cam.setAttribute('transform', `translate(540 860) scale(${s.toFixed(4)}) translate(${(-x).toFixed(2)} ${(-y).toFixed(2)})`);
+  };
+  tl.to(st, { p: 1, duration: t1 - t0, ease: 'sine.inOut', onUpdate: f, immediateRender: false }, t0);
+  tl.to(st, { q: 1, duration: .45, ease: 'power3.out', onUpdate: f, immediateRender: false }, t0);
+  tl.call(f, null, t0);
+}
+const origin = (g, x, y) => gsap.set(g, { svgOrigin: `${x} ${y}` });
+function popIn(g, t, x, y, d = .4, from = 0) { origin(g, x, y); tl.fromTo(g, { scale: from }, { scale: 1, duration: d, ease: 'back.out(2.2)' }, t); }
+function bob(g, amp, period, t0, t1, prop = 'y') {
+  const n = Math.max(1, Math.round((t1 - t0) / (period / 2)));
+  tl.fromTo(g, { [prop]: -amp }, { [prop]: amp, duration: period / 2, yoyo: true, repeat: n - 1, ease: 'sine.inOut', immediateRender: false }, t0);
+}
+function shake(t, amp = 18) { tl.fromTo('#shake', { x: amp, y: -amp * .6 }, { x: 0, y: 0, duration: .35, ease: 'elastic.out(1.2,.3)', immediateRender: false }, t); }
+function html(cls, text, css) { const d = document.createElement('div'); d.className = cls; d.textContent = text; Object.assign(d.style, css || {}); root.appendChild(d); return d; }
+// big rotated label tag: pops with overshoot, then wobbles gently until it leaves
+function tag(text, x, y, rot, bg, t, out, o = {}) {
+  const d = html('tag', text, { background: bg, color: o.fg || '#fff', fontSize: (o.size || 58) + 'px' });
+  gsap.set(d, { x, y, xPercent: -50, yPercent: -50, rotation: rot, transformOrigin: '50% 50%' });
+  tl.set(d, { visibility: 'visible' }, t);
+  tl.fromTo(d, { scale: 0, rotation: rot - 14 }, { scale: 1, rotation: rot, duration: .38, ease: 'back.out(2.6)', immediateRender: false }, t);
+  tl.to(d, { rotation: rot + 2.5, duration: .9, yoyo: true, repeat: Math.max(0, Math.floor((out - t - .4) / .9) - 1), ease: 'sine.inOut' }, t + .4);
+  tl.set(d, { visibility: 'hidden' }, out);
+  return d;
+}
+function header(text, t, out) {
+  const d = html('hdr', text);
+  gsap.set(d, { x: 540, y: 300, xPercent: -50, yPercent: -50, rotation: -2 });
+  tl.set(d, { visibility: 'visible' }, t);
+  tl.fromTo(d, { y: 200, opacity: 0 }, { y: 300, opacity: 1, duration: .3, ease: 'power3.out', immediateRender: false }, t);
+  tl.set(d, { visibility: 'hidden' }, out);
+}
+function stamp(id, t, out, x = 540, y = 600, rot = -12) {
+  const d = document.getElementById(id);
+  gsap.set(d, { x, y, xPercent: -50, yPercent: -50, rotation: rot });
+  tl.set(d, { visibility: 'visible' }, t);
+  tl.fromTo(d, { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: .16, ease: 'power3.in', immediateRender: false }, t);
+  shake(t + .16, 22);
+  tl.set(d, { visibility: 'hidden' }, out);
+}
+function stars(p, x, y, w, h, n, t0, t1) {
+  for (let i = 0; i < n; i++) {
+    const c = ci(p, (x + rnd() * w).toFixed(1), (y + rnd() * h).toFixed(1), (1.2 + rnd() * 2.4).toFixed(1), rnd() < .6 ? '#8d7dff' : '#e4ddff', { opacity: (.4 + rnd() * .5).toFixed(2) });
+    if (i % 3 === 0) tl.fromTo(c, { opacity: .9 }, { opacity: .15, duration: .5 + rnd() * .5, yoyo: true, repeat: Math.floor((t1 - t0) / .8), ease: 'sine.inOut', immediateRender: false }, t0 + rnd() * .5);
+  }
+}
+function sunburst(p, cx, cy, c1, c2, t0, t1) {
+  rr(p, -600, -600, 2280, 3200, 0, c2);
+  const g = G(p);
+  for (let i = 0; i < 18; i++) {
+    const a0 = i / 18 * Math.PI * 2, a1 = a0 + Math.PI / 18, R = 2400;
+    pa(g, `M${cx},${cy} L${cx + R * Math.cos(a0)},${cy + R * Math.sin(a0)} L${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)}Z`, c1, { opacity: .28 });
+  }
+  ci(p, cx, cy, 520, '#fff', { opacity: .07, filter: 'url(#glow)' });
+  origin(g, cx, cy);
+  tl.fromTo(g, { rotation: 0 }, { rotation: 25, duration: t1 - t0, ease: 'none', immediateRender: false }, t0);
+}
+
+// ------------------------------------------------------------- characters (original designs: objects with faces, one round-headed sleeper)
+function eyes(p, cx, cy, s = 1, gap = 30) {
+  const g = G(p), lids = G(g), pup = G(lids);
+  for (const dx of [-gap, gap]) ell(lids, cx + dx * s, cy, 15 * s, 19 * s, '#fff');
+  for (const dx of [-gap, gap]) ci(pup, cx + dx * s + 3 * s, cy + 3 * s, 8 * s, INK);
+  origin(lids, cx, cy);
+  return { g, lids, pup };
+}
+const blink = (e, t) => tl.to(e.lids, { scaleY: .08, duration: .07, yoyo: true, repeat: 1, ease: 'power1.inOut' }, t);
+function mouth(p, cx, cy, w, kind, s = 1) {
+  const st = { fill: 'none', stroke: INK, 'stroke-width': 7 * s, 'stroke-linecap': 'round' };
+  if (kind === 'smile') return pa(p, `M${cx - w},${cy} Q${cx},${cy + w * .9} ${cx + w},${cy}`, 'none', st);
+  if (kind === 'smirk') return pa(p, `M${cx - w},${cy + w * .15} Q${cx + w * .2},${cy + w * .45} ${cx + w},${cy - w * .25}`, 'none', st);
+  if (kind === 'flat') return pa(p, `M${cx - w * .7},${cy} L${cx + w * .7},${cy}`, 'none', st);
+  if (kind === 'o') return ell(p, cx, cy, w * .35, w * .45, INK);
+  if (kind === 'wavy') return pa(p, `M${cx - w},${cy} q${w / 4},${-w / 4} ${w / 2},0 t${w / 2},0 t${w / 2},0 t${w / 2},0`, 'none', st);
+}
+function nightSide(p, cx, cy, r, op = .35) {      // flat dark crescent on the left: one light direction (from the right)
+  const id = 'cl' + (uid++), cp = el('clipPath', { id }, p); ci(cp, cx, cy, r);
+  ell(G(p, { 'clip-path': `url(#${id})` }), cx - r * .62, cy, r * 1.0, r * 1.3, '#120a3a', { opacity: op });
+}
+function phoneChar(p, cx, cy, s) {
+  const g = G(p);
+  const gl = rr(g, cx - 150 * s, cy - 280 * s, 300 * s, 560 * s, 50 * s, '#5fd0ff', { opacity: .6, filter: 'url(#glow)' });
+  rr(g, cx - 150 * s, cy - 280 * s, 300 * s, 560 * s, 50 * s, '#262a4d');
+  rr(g, cx + 118 * s, cy - 250 * s, 18 * s, 500 * s, 9 * s, '#4a5090');
+  const scr = rr(g, cx - 128 * s, cy - 256 * s, 256 * s, 512 * s, 34 * s, '#5fd0ff');
+  pa(g, `M${cx - 128 * s},${cy + 90 * s} L${cx + 128 * s},${cy - 40 * s} L${cx + 128 * s},${cy + 222 * s} Q${cx + 128 * s},${cy + 256 * s} ${cx + 94 * s},${cy + 256 * s} L${cx - 94 * s},${cy + 256 * s} Q${cx - 128 * s},${cy + 256 * s} ${cx - 128 * s},${cy + 222 * s}Z`, '#3fb0e8', { opacity: .55 });
+  rr(g, cx - 40 * s, cy - 244 * s, 80 * s, 18 * s, 9 * s, '#262a4d');
+  const e = eyes(g, cx, cy - 50 * s, 1.7 * s, 30);
+  const m1 = mouth(g, cx, cy + 50 * s, 46 * s, 'smirk', s);
+  return { g, gl, scr, e, m1 };
+}
+function thermoChar(p, cx, cy, s) {
+  const g = G(p);
+  glow(g, cx, cy, 230 * s, '#ff8a5c', .35);
+  ci(g, cx, cy, 210 * s, '#efeaff');
+  pa(g, `M${cx - 170 * s},${cy + 40 * s} A${174 * s},${174 * s} 0 0 1 ${cx},${cy - 174 * s}`, 'none', { stroke: '#2f8cff', 'stroke-width': 28 * s, 'stroke-linecap': 'round' });
+  pa(g, `M${cx},${cy - 174 * s} A${174 * s},${174 * s} 0 0 1 ${cx + 170 * s},${cy + 40 * s}`, 'none', { stroke: '#ff3d6e', 'stroke-width': 28 * s, 'stroke-linecap': 'round' });
+  ci(g, cx, cy, 140 * s, '#2b2260');
+  nightSide(g, cx, cy, 210 * s, .25);
+  const needle = G(g);
+  pa(needle, `M${cx - 9 * s},${cy - 10 * s} L${cx},${cy - 128 * s} L${cx + 9 * s},${cy - 10 * s}Z`, '#ffc93b');
+  ci(needle, cx, cy - 10 * s, 14 * s, '#ffc93b');
+  origin(needle, cx, cy - 10 * s);
+  const e = eyes(g, cx, cy + 45 * s, 1.15 * s, 34);
+  const mw = mouth(g, cx, cy + 100 * s, 30 * s, 'wavy', s), ms = mouth(g, cx, cy + 92 * s, 34 * s, 'smile', s);
+  ms.setAttribute('opacity', 0);
+  return { g, needle, e, mw, ms };
+}
+function lampHead(p, cx, cy, s) {
+  const g = G(p);
+  const gl = ell(g, cx, cy + 50 * s, 150 * s, 70 * s, '#ffe680', { opacity: .55, filter: 'url(#glow)' });
+  pa(g, `M${cx - 100 * s},${cy + 40 * s} Q${cx - 90 * s},${cy - 60 * s} ${cx},${cy - 62 * s} Q${cx + 90 * s},${cy - 60 * s} ${cx + 100 * s},${cy + 40 * s}Z`, '#4b4590');
+  pa(g, `M${cx + 30 * s},${cy - 58 * s} Q${cx + 88 * s},${cy - 50 * s} ${cx + 100 * s},${cy + 40 * s} L${cx + 60 * s},${cy + 40 * s}Z`, '#6a63b8');
+  ell(g, cx, cy + 44 * s, 86 * s, 18 * s, '#fff3a8');
+  const e = eyes(g, cx, cy - 8 * s, .9 * s, 30);
+  return { g, gl, e };
+}
+function hoodie(p, cx, cy, s, col, dark) {
+  const g = G(p);
+  rr(g, cx - 95 * s, cy - 40 * s, 40 * s, 120 * s, 18 * s, dark, { transform: `rotate(18 ${cx - 75 * s} ${cy - 40 * s})` });
+  rr(g, cx + 55 * s, cy - 40 * s, 40 * s, 120 * s, 18 * s, col, { transform: `rotate(-18 ${cx + 75 * s} ${cy - 40 * s})` });
+  rr(g, cx - 70 * s, cy - 60 * s, 140 * s, 135 * s, 26 * s, col);
+  pa(g, `M${cx - 70 * s},${cy - 34 * s} Q${cx - 70 * s},${cy - 60 * s} ${cx - 44 * s},${cy - 60 * s} L${cx - 10 * s},${cy - 60 * s} L${cx - 10 * s},${cy + 75 * s} L${cx - 44 * s},${cy + 75 * s} Q${cx - 70 * s},${cy + 75 * s} ${cx - 70 * s},${cy + 49 * s}Z`, dark, { opacity: .55 });
+  ell(g, cx, cy - 62 * s, 46 * s, 26 * s, dark);
+  rr(g, cx - 38 * s, cy + 22 * s, 76 * s, 30 * s, 12 * s, dark, { opacity: .6 });
+  return g;
+}
+function jeans(p, cx, cy, s) {
+  const g = G(p);
+  rr(g, cx - 54 * s, cy - 30 * s, 108 * s, 40 * s, 10 * s, '#3d5fe0');
+  rr(g, cx - 54 * s, cy - 10 * s, 50 * s, 190 * s, 14 * s, '#3456cf');
+  rr(g, cx + 4 * s, cy - 10 * s, 50 * s, 190 * s, 14 * s, '#4a6bff');
+  rr(g, cx - 54 * s, cy - 30 * s, 108 * s, 10 * s, 4 * s, '#2a46ad');
+  return g;
+}
+function towel(p, cx, cy, s) {
+  const g = G(p);
+  rr(g, cx - 45 * s, cy, 90 * s, 250 * s, 14 * s, '#ff9f43');
+  for (const k of [40, 200]) rr(g, cx - 45 * s, cy + k * s, 90 * s, 16 * s, 0, '#fff3d6');
+  rr(g, cx - 45 * s, cy, 30 * s, 250 * s, 12 * s, '#d9782a', { opacity: .6 });
+  return g;
+}
+// side-view chair (facing left) with the pile; returns every item so they can fly to the wardrobe later
+function chairPile(p, cx, F, s, pile = true) {
+  const g = G(p), it = {};
+  rr(g, cx + 78 * s, F - 470 * s, 28 * s, 470 * s, 12 * s, '#a86a40');          // back post + back leg
+  rr(g, cx + 70 * s, F - 470 * s, 44 * s, 26 * s, 10 * s, '#c98a5a');
+  if (pile) { it.towel = towel(g, cx + 92 * s, F - 455 * s, s); }
+  rr(g, cx - 108 * s, F - 200 * s, 20 * s, 200 * s, 8 * s, '#a86a40');           // front leg
+  rr(g, cx - 120 * s, F - 214 * s, 240 * s, 30 * s, 10 * s, '#c98a5a');          // seat
+  rr(g, cx - 120 * s, F - 214 * s, 240 * s, 8 * s, 4 * s, '#e3a774');
+  if (pile) {
+    it.jeans = jeans(g, cx - 92 * s, F - 196 * s, s);
+    it.h = [
+      [hoodie(g, cx - 10 * s, F - 280 * s, s, '#ff6b8b', '#d94a70'), -14],
+      [hoodie(g, cx + 40 * s, F - 350 * s, s, '#3cf2a0', '#22b97a'), 22],
+      [hoodie(g, cx - 20 * s, F - 420 * s, s, '#ffc93b', '#e0a218'), -6],
+      [hoodie(g, cx + 50 * s, F - 490 * s, s, '#8d7dff', '#6a58e0'), 28],
+    ].map(([hg, r], i) => { const c = [[cx - 10 * s, F - 280 * s], [cx + 40 * s, F - 350 * s], [cx - 20 * s, F - 420 * s], [cx + 50 * s, F - 490 * s]][i]; origin(hg, c[0], c[1]); gsap.set(hg, { rotation: r }); return { g: hg, c }; });
+  }
+  return { g, it };
+}
+function sleeperHead(p, cx, cy, s) {
+  const g = G(p);
+  ci(g, cx, cy, 58 * s, '#ffcf9e');
+  pa(g, `M${cx - 58 * s},${cy - 4 * s} Q${cx - 60 * s},${cy - 62 * s} ${cx},${cy - 60 * s} Q${cx + 58 * s},${cy - 60 * s} ${cx + 58 * s},${cy - 10 * s} Q${cx + 20 * s},${cy - 34 * s} ${cx - 58 * s},${cy - 4 * s}Z`, '#4b2f7a');
+  nightSide(g, cx, cy, 58 * s, .22);
+  return g;
+}
+// the bedroom set. mode 'night' | 'dark'. world x 0..1080, floor at y 1160.
+function bedroom(p, mode, t0, t1) {
+  const R = {};
+  rr(p, -800, -800, 2680, 1960, 0, 'url(#wall)');
+  rr(p, -800, 1160, 2680, 1400, 0, '#1b1452');
+  rr(p, -800, 1150, 2680, 16, 0, '#3d2f8f');
+  // window over the bed
+  rr(p, 400, 410, 300, 340, 16, '#4a3d9a');
+  rr(p, 416, 426, 268, 308, 8, 'url(#sky)');
+  stars(p, 420, 430, 260, 300, 14, t0, t1);
+  ci(p, 620, 500, 34, '#f4efff'); ci(p, 606, 492, 30, '#1a1250');
+  rr(p, 546, 426, 8, 308, 0, '#4a3d9a'); rr(p, 416, 576, 268, 8, 0, '#4a3d9a');
+  rr(p, 360, 392, 380, 12, 6, '#5a4bb0');
+  rr(p, 374, 400, 56, 380, 20, '#7b3fd0'); rr(p, 670, 400, 56, 380, 20, '#8d55e0');
+  pa(p, 'M430,760 L670,760 L760,1160 L380,1160Z', '#b9aaff', { opacity: .06 });
+  // nightstand + clock + phone
+  rr(p, 40, 1020, 140, 140, 12, '#8a5a3c'); rr(p, 40, 1020, 140, 14, 6, '#a8714c'); rr(p, 60, 1070, 100, 8, 4, '#6b432c');
+  rr(p, 104, 986, 70, 32, 8, '#140c3f'); tx(p, 139, 1011, '3:07', 24, '#ff5a7a');
+  R.phone = rr(p, 52, 1009, 44, 11, 4, '#5fd0ff'); glow(p, 74, 1012, 30, '#5fd0ff', .5);
+  // bed: headboard left, mattress, pillow, sleeper, blanket
+  rr(p, 186, 850, 44, 310, 16, '#6b4cc9'); rr(p, 690, 960, 34, 200, 12, '#6b4cc9');
+  rr(p, 206, 1040, 500, 84, 18, '#e9e6ff'); rr(p, 230, 1120, 20, 40, 4, '#4b3aa0'); rr(p, 660, 1120, 20, 40, 4, '#4b3aa0');
+  ell(p, 292, 1022, 74, 30, '#ffffff');
+  R.head = sleeperHead(p, 300, 982, 1);
+  R.blanket = G(p);
+  pa(R.blanket, 'M252,1046 Q300,1008 352,1018 Q450,952 560,980 Q650,1000 714,1046 L714,1120 L252,1120Z', '#4a6bff');
+  pa(R.blanket, 'M252,1046 Q300,1008 352,1018 Q330,1060 340,1120 L252,1120Z', '#3654d6');
+  pa(R.blanket, 'M420,1000 Q470,1050 470,1120', 'none', { stroke: '#3654d6', 'stroke-width': 8, 'stroke-linecap': 'round' });
+  origin(R.blanket, 480, 1060);
+  // the chair, under the pile
+  R.chair = chairPile(p, 900, 1160, 1);
+  if (mode === 'dark') {
+    R.shadow = G(p);
+    pa(R.shadow, 'M820,1150 L820,760 Q820,640 900,600 Q860,540 900,470 Q960,420 1010,470 Q1050,540 1000,600 Q1080,640 1080,760 L1080,1150Z', '#06041a', { opacity: .75, filter: 'url(#soft)' });
+    origin(R.shadow, 950, 1150);
+    rr(p, -800, -800, 2680, 3400, 0, '#05031a', { opacity: .62 });
+    R.monster = G(p);
+    ell(R.monster, 930, 650, 78, 92, '#0d0a28');
+    ell(R.monster, 930, 668, 52, 60, '#020110');
+    R.mEyes = G(R.monster);
+    for (const dx of [-20, 20]) { ell(R.mEyes, 930 + dx, 664, 13, 8, '#ffe14d'); glow(R.mEyes, 930 + dx, 664, 18, '#ffe14d', .8); }
+    origin(R.mEyes, 930, 664);
+    origin(R.monster, 930, 740);
+  }
+  R.eyes = eyes(p, 300, 990, .9, 26);
+  return R;
+}
+
+// ============================================================= SCENES
+const SH = .02;   // cut a hair before the word so the picture lands with it
+
+// A. hook: the bedroom, 3:07, someone awake
+{
+  const t0 = 0, t1 = C.phone - SH, cam = scene(t0, t1);
+  const R = bedroom(cam, 'night', t0, t1);
+  camera(cam, t0, t1, [1.2, 560, 800], [1.5, 430, 900], 1.0);
+  tl.to(R.eyes.pup, { x: 10, duration: .3, yoyo: true, repeat: 3, ease: 'power2.inOut' }, .6);
+  blink(R.eyes, 1.9);
+  tl.fromTo(R.phone, { opacity: 1 }, { opacity: .4, duration: .25, yoyo: true, repeat: 9, immediateRender: false }, 0);
+  tag('YOUR BEDROOM', 470, 430, -5, '#8d7dff', C.bedroom, t1);
+  tag('YOUR SLEEP', 380, 760, 6, '#ff3d6e', C.ruining + .1, t1);
+}
+// B. suspect one: the phone (card)
+header('SUSPECT #1', C.phone, C.temp - SH);
+{
+  const t0 = C.phone - SH, t1 = C.tonight - SH, cam = scene(t0, t1);
+  sunburst(cam, 540, 820, '#ff3d6e', '#3a1660', t0, t1);
+  const ph = G(cam), P = phoneChar(ph, 540, 820, 1.05);
+  popIn(ph, t0, 540, 1100, .45, .3);
+  bob(P.g, 10, 1.6, t0 + .45, C.buzzes);
+  tl.fromTo(P.gl, { opacity: .6 }, { opacity: 1, duration: .2, yoyo: true, repeat: 3, immediateRender: false }, C.glows);
+  tl.fromTo(P.scr, { fill: '#5fd0ff' }, { fill: '#b8f0ff', duration: .2, yoyo: true, repeat: 3, immediateRender: false }, C.glows);
+  // buzz: shake plus vibration arcs
+  tl.fromTo(ph, { x: -14 }, { x: 14, duration: .05, yoyo: true, repeat: 11, ease: 'none', immediateRender: false }, C.buzzes);
+  tl.to(ph, { x: 0, duration: .05 }, C.buzzes + .6);
+  for (const sd of [-1, 1]) {
+    const arc = G(cam, { opacity: 0 });
+    for (const k of [0, 1]) pa(arc, `M${540 + sd * (200 + k * 40)},${700} Q${540 + sd * (240 + k * 40)},${820} ${540 + sd * (200 + k * 40)},${940}`, 'none', { stroke: '#ffc93b', 'stroke-width': 12, 'stroke-linecap': 'round' });
+    tl.to(arc, { opacity: 1, duration: .05, yoyo: true, repeat: 7 }, C.buzzes);
+  }
+  // knows too much: shifty eyes and notification bubbles
+  tl.to(P.e.pup, { x: -14, duration: .15 }, C.knows); tl.to(P.e.pup, { x: 14, duration: .2 }, C.knows + .35);
+  tl.to(P.e.lids, { scaleY: .55, duration: .15 }, C.knows);
+  [[270, 560, -8], [820, 640, 6], [300, 1060, 5]].forEach(([x, y, r], i) => {
+    const b = G(cam);
+    rr(b, x - 95, y - 38, 190, 76, 26, '#fff'); ci(b, x - 52, y, 20, '#ff3d6e');
+    rr(b, x - 22, y - 16, 90, 12, 6, '#c9c2ec'); rr(b, x - 22, y + 4, 60, 12, 6, '#c9c2ec');
+    origin(b, x, y); gsap.set(b, { rotation: r });
+    tl.fromTo(b, { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(2.5)' }, C.knows + .1 + i * .12);
+  });
+  tag('THE PHONE', 360, 1230, -7, '#ffc93b', C.phoneTag, t1, { fg: INK, size: 72 });
+}
+// C. top-down nightstand: phone flips face down, silent
+{
+  const t0 = C.tonight - SH, t1 = C.temp - SH, cam = scene(t0, t1);
+  rr(cam, -600, -600, 2280, 3200, 0, '#7a4a30');
+  for (let i = 0; i < 9; i++) pa(cam, `M-200,${200 + i * 170} Q540,${150 + i * 170 + (i % 2) * 60} 1300,${210 + i * 170}`, 'none', { stroke: '#6a3f28', 'stroke-width': 10, opacity: .7 });
+  ci(cam, 860, 380, 200, '#f4e3c0', { opacity: .9 }); ci(cam, 860, 380, 130, '#e2c99a');       // lamp base from above
+  rr(cam, 120, 1150, 260, 180, 20, '#ece8ff', { transform: 'rotate(-8 250 1240)' });         // a book
+  rr(cam, 120, 1150, 260, 30, 10, '#ff6b8b', { transform: 'rotate(-8 250 1240)' });
+  const flip = G(cam), front = G(flip), back = G(flip, { opacity: 0 });
+  const P = phoneChar(front, 540, 820, 1.0);
+  rr(back, 390, 540, 300, 560, 50, '#262a4d'); rr(back, 408, 560, 120, 120, 30, '#383d6b'); ci(back, 440, 592, 18, '#11132a'); ci(back, 490, 592, 18, '#11132a');
+  rr(back, 650, 560, 18, 500, 9, '#4a5090');
+  const e2 = eyes(back, 540, 900, 1.2, 30); tl.set(e2.lids, { scaleY: .1 }, t0);    // eyes shut
+  origin(flip, 540, 820);
+  camera(cam, t0, t1, [1.0, 540, 860], [1.1, 540, 820]);
+  tl.to(flip, { scaleX: 0, duration: .16, ease: 'power2.in' }, C.face);
+  tl.set(front, { opacity: 0 }, C.face + .16); tl.set(back, { opacity: 1 }, C.face + .16);
+  tl.to(flip, { scaleX: 1, duration: .2, ease: 'back.out(2)' }, C.face + .16);
+  // silent: moon + zz
+  const z = G(cam);
+  ci(z, 760, 560, 70, '#ffc93b'); ci(z, 735, 540, 62, '#7a4a30');
+  tx(z, 840, 500, 'z', 64, '#fff'); tx(z, 890, 440, 'z', 48, '#fff');
+  popIn(z, C.silent, 780, 540);
+  bob(z, 8, 1.2, C.silent + .4, t1);
+  stamp('clear1', C.clear1, t1, 540, 1180, -12);
+}
+// D. suspect two: the temperature (card)
+header('SUSPECT #2', C.temp, C.light - SH);
+{
+  const t0 = C.temp - SH, t1 = C.hot - SH, cam = scene(t0, t1);
+  sunburst(cam, 540, 820, '#2fc6c9', '#123a5a', t0, t1);
+  const th = G(cam), T = thermoChar(th, 540, 820, 1.25);
+  popIn(th, t0, 540, 820, .45, .3);
+  bob(th, 10, 1.4, t0 + .45, t1, 'y');
+  tl.fromTo(T.needle, { rotation: -60 }, { rotation: 60, duration: .35, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, t0 + .2);
+  blink(T.e, t0 + 1.0);
+  tag('THE TEMPERATURE', 520, 1210, 5, '#3cf2a0', C.tempTag, t1, { fg: INK, size: 66 });
+}
+// E. too hot / too cold: blanket off, blanket on
+{
+  const t0 = C.hot - SH, t1 = C.thermo - SH, cam = scene(t0, t1);
+  const R = bedroom(cam, 'night', t0, t1);
+  const hot = rr(cam, -800, -800, 2680, 3400, 0, '#ff3d4a', { opacity: 0 });
+  const cold = rr(cam, -800, -800, 2680, 3400, 0, '#2f8cff', { opacity: 0 });
+  camera(cam, t0, C.cold, [1.7, 440, 960], [1.8, 440, 960]);
+  camera(cam, C.cold, t1, [1.8, 470, 980], [1.9, 470, 980], 1.15);
+  tl.to(hot, { opacity: .32, duration: .2 }, t0); tl.set(hot, { opacity: 0 }, C.cold);
+  tl.to(cold, { opacity: .35, duration: .2 }, C.cold);
+  // heat waves
+  const hw = G(cam, { opacity: 0 });
+  for (const x of [250, 300, 350]) pa(hw, `M${x},900 q14,-20 0,-40 t0,-40`, 'none', { stroke: '#ffc93b', 'stroke-width': 7, 'stroke-linecap': 'round' });
+  tl.to(hw, { opacity: 1, duration: .1 }, t0 + .1); tl.fromTo(hw, { y: 20 }, { y: -30, duration: 1.6, ease: 'none', immediateRender: false }, t0); tl.set(hw, { opacity: 0 }, C.cold);
+  // blanket off (hot), back on (cold)
+  tl.to(R.blanket, { x: 520, y: -120, rotation: 25, duration: .35, ease: 'power3.in' }, t0 + .45);
+  tl.to(R.blanket, { x: 0, y: 0, rotation: 0, duration: .35, ease: 'back.out(1.6)' }, C.cold + .35);
+  // snowflakes
+  const sn = G(cam, { opacity: 0 });
+  for (let i = 0; i < 16; i++) tx(sn, 160 + rnd() * 700, 700 + rnd() * 300, '❄', 22 + rnd() * 18, '#dff4ff');
+  tl.set(sn, { opacity: 1 }, C.cold); tl.fromTo(sn, { y: -60 }, { y: 140, duration: t1 - C.cold, ease: 'none', immediateRender: false }, C.cold);
+  tl.fromTo(R.head, { x: -3 }, { x: 3, duration: .05, yoyo: true, repeat: 15, immediateRender: false }, C.cold + .7);
+  tag('TOO HOT', 420, 520, -6, '#ff3d6e', C.hot + .05, C.cold - .05, { size: 68 });
+  tag('TOO COLD', 580, 520, 5, '#2f8cff', C.cold + .05, t1, { size: 68 });
+}
+// F. the thermostat says it's fine
+{
+  const t0 = C.thermo - SH, t1 = C.light - SH, cam = scene(t0, t1);
+  rr(cam, -600, -600, 2280, 3200, 0, 'url(#wall)');
+  rr(cam, -600, 1500, 2280, 1000, 0, '#3d2f8f');
+  const T = thermoChar(cam, 540, 800, 1.7);
+  camera(cam, t0, t1, [1.0, 540, 820], [1.1, 540, 800]);
+  tl.fromTo(T.needle, { rotation: -80 }, { rotation: 80, duration: .25, yoyo: true, repeat: 2, ease: 'sine.inOut', immediateRender: false }, t0);
+  tl.to(T.needle, { rotation: 0, duration: .5, ease: 'elastic.out(1,.4)' }, t0 + .75);
+  tl.set(T.mw, { opacity: 0 }, C.fine); tl.set(T.ms, { opacity: 1 }, C.fine);
+  blink(T.e, C.fine + .4);
+  tag('FINE', 760, 420, 8, '#3cf2a0', C.fine, t1, { fg: INK, size: 76 });
+  stamp('clear2', C.clear2, t1, 540, 1230, -10);
+}
+// G + H. suspect three: the street light through the window, then curtains
+header('SUSPECT #3', C.light, C.which - SH);
+{
+  const t0 = C.light - SH, t1 = C.which - SH, cam = scene(t0, t1);
+  rr(cam, -600, -600, 2280, 3200, 0, 'url(#wall)');
+  rr(cam, 170, 400, 740, 820, 26, '#4a3d9a');
+  rr(cam, 196, 426, 688, 768, 14, 'url(#sky)');
+  stars(cam, 200, 430, 680, 400, 26, t0, t1);
+  for (const [x, w, h] of [[200, 140, 260], [330, 110, 200], [430, 170, 320], [590, 120, 230], [700, 180, 290]]) {
+    rr(cam, x, 1194 - h, w, h, 6, '#1b1250');
+    for (let k = 0; k < 4; k++) rr(cam, x + 20 + (k % 2) * (w - 60), 1194 - h + 30 + Math.floor(k / 2) * 60, 22, 30, 3, rnd() < .5 ? '#ffd76a' : '#2a1f6b');
+  }
+  const lampG = G(cam);
+  rr(lampG, 694, 690, 22, 600, 10, '#3a3470');
+  const L = lampHead(lampG, 705, 650, 1.15);
+  const cone = pa(cam, 'M640,710 L770,710 L760,1780 L-80,1780Z', '#ffe680', { opacity: .2, filter: 'url(#soft)' });
+  rr(cam, 170, 795, 740, 22, 0, '#4a3d9a'); rr(cam, 528, 400, 22, 820, 0, '#4a3d9a');
+  rr(cam, 120, 360, 840, 20, 10, '#5a4bb0');
+  const cl = G(cam), cr = G(cam);
+  for (const [g, x, c] of [[cl, 130, '#7b3fd0'], [cr, 830, '#8d55e0']]) {
+    rr(g, x, 370, 120, 900, 30, c);
+    for (let k = 1; k < 4; k++) rr(g, x + k * 30 - 4, 380, 8, 880, 4, '#5c2aa8', { opacity: .5 });
+  }
+  camera(cam, t0, C.curtains, [1.0, 540, 860], [1.12, 600, 820]);
+  camera(cam, C.curtains, t1, [1.05, 540, 860], [1.0, 540, 860], 1.1);
+  bob(L.g, 6, 1.4, t0, t1);
+  tl.to(L.e.pup, { x: -10, y: 6, duration: .3 }, t0 + .3);         // peeking in
+  tl.to(cl, { x: 290, duration: .45, ease: 'power3.inOut' }, C.closed - .25);
+  tl.to(cr, { x: -290, duration: .45, ease: 'power3.inOut' }, C.closed - .25);
+  tl.to(cone, { opacity: 0, duration: .3 }, C.closed);
+  tag('THE STREET LIGHT', 480, 1300, -5, '#ffc93b', C.lightTag, C.curtains - SH, { fg: INK, size: 66 });
+  stamp('clear3', C.clear3, t1, 540, 1180, -12);
+}
+// I. the lineup: three cleared, one left
+{
+  const t0 = C.which - SH, t1 = C.chair - SH, cam = scene(t0, t1);
+  rr(cam, -600, -600, 2280, 3200, 0, '#2e2668');
+  for (let i = 0; i < 18; i++) rr(cam, -600, 260 + i * 70, 2280, 4, 0, '#463d8f');
+  const F = [[100, 360], [580, 360], [100, 880], [580, 880]], FW = 400, FH = 460;
+  F.forEach(([x, y]) => { rr(cam, x, y, FW, FH, 24, '#1d1650'); rr(cam, x + 14, y + 14, FW - 28, FH - 28, 16, '#3a2f86'); });
+  const p1 = G(cam); phoneChar(p1, 300, 590, .55);
+  const p2 = G(cam); thermoChar(p2, 780, 590, .75);
+  const p3 = G(cam); lampHead(p3, 300, 1110, 1.3); rr(p3, 288, 1170, 24, 150, 8, '#3a3470');
+  const sil = G(cam);
+  ell(sil, 780, 1080, 100, 115, '#0d0a28'); pa(sil, 'M640,1326 Q650,1190 780,1180 Q910,1190 920,1326Z', '#0d0a28');
+  const q = tx(sil, 780, 1130, '?', 150, '#ffc93b');
+  origin(q, 780, 1080);
+  tl.fromTo(q, { scale: .9 }, { scale: 1.12, duration: .4, yoyo: true, repeat: 6, ease: 'sine.inOut', immediateRender: false }, t0);
+  [[300, 760], [780, 760], [300, 1280]].forEach(([x, y], i) => {
+    const b = G(cam);
+    rr(b, x - 120, y - 32, 240, 64, 16, '#3cf2a0'); tx(b, x, y + 15, 'CLEARED', 40, INK);
+    origin(b, x, y); gsap.set(b, { rotation: -8 });
+    tl.fromTo(b, { scale: 0 }, { scale: 1, duration: .25, ease: 'back.out(2.5)' }, t0 + .15 + i * .2);
+  });
+  const dim = G(cam, { opacity: 0 });
+  for (const [x, y] of F.slice(0, 3)) rr(dim, x, y, FW, FH, 24, '#05031a', { opacity: .6 });
+  tl.to(dim, { opacity: 1, duration: .3 }, C.nobody);
+  const spot = ell(cam, 780, 1110, 230, 260, '#fff3c4', { opacity: 0, filter: 'url(#glow)' });
+  tl.to(spot, { opacity: .25, duration: .3 }, C.nobody);
+  camera(cam, t0, t1, [1.0, 540, 860], [1.3, 740, 1060]);
+}
+// J + K. THE CHAIR under a spotlight, then the inventory
+{
+  const t0 = C.chair - SH, t1 = C.dark - SH, cam = scene(t0, t1);
+  rr(cam, -600, -600, 2280, 3200, 0, '#120b38');
+  rr(cam, -600, 1240, 2280, 1400, 0, '#0c0830');
+  const cone = pa(cam, 'M470,-200 L610,-200 L860,1250 L220,1250Z', '#fff3c4', { opacity: .14, filter: 'url(#soft)' });
+  ell(cam, 540, 1250, 330, 60, '#fff3c4', { opacity: .22 });
+  const motes = G(cam);
+  for (let i = 0; i < 22; i++) ci(motes, 330 + rnd() * 420, 300 + rnd() * 900, 2 + rnd() * 3, '#fff3c4', { opacity: .5 });
+  tl.fromTo(motes, { y: 30 }, { y: -90, duration: t1 - t0, ease: 'none', immediateRender: false }, t0);
+  const CP = chairPile(cam, 540, 1250, 1.55);
+  const drip = ell(cam, 540 + 92 * 1.55, 1250 - 455 * 1.55 + 250 * 1.55 + 14, 9, 13, '#9fe6ff', { opacity: 0 });
+  tl.fromTo(cone, { opacity: 0 }, { opacity: .14, duration: .12, immediateRender: false }, t0);
+  camera(cam, t0, C.buried, [1.0, 540, 900], [1.05, 540, 880], 1.25);
+  camera(cam, C.buried, t1, [1.3, 560, 860], [1.42, 580, 880], 1.08);
+  shake(C.chairTag + .05, 16);
+  tag('THE CHAIR', 470, 400, -8, '#ff3d6e', C.chairTag, C.buried - SH, { size: 104 });
+  tag('4 HOODIES', 330, 470, -6, '#ffc93b', C.hoodies, t1, { fg: INK });
+  tag('2 JEANS', 250, 1150, 6, '#4a6bff', C.jeans, t1);
+  tag('1 TOWEL', 770, 640, 7, '#ff9f43', C.towel, t1, { fg: INK });
+  tag('STILL DAMP', 700, 1290, -5, '#6fe3ff', C.damp + .15, t1, { fg: INK });
+  for (const k of [0, .55]) {
+    tl.set(drip, { opacity: 1, y: 0 }, C.damp + k);
+    tl.to(drip, { y: 360, duration: .45, ease: 'power2.in' }, C.damp + k);
+    tl.set(drip, { opacity: 0 }, C.damp + k + .45);
+  }
+  CP.it.h.forEach((h, i) => tl.fromTo(h.g, { y: 0 }, { y: -18, duration: .14, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, C.hoodies + i * .08));
+  tl.fromTo(CP.it.jeans, { y: 0 }, { y: -18, duration: .14, yoyo: true, repeat: 1, immediateRender: false }, C.jeans);
+  tl.fromTo(CP.it.towel, { y: 0 }, { y: -18, duration: .14, yoyo: true, repeat: 1, immediateRender: false }, C.towel);
+}
+// L. 3 A.M., lights out: the pile becomes someone
+{
+  const t0 = C.dark - SH, t1 = C.watching - SH, cam = scene(t0, t1);
+  const R = bedroom(cam, 'dark', t0, t1);
+  camera(cam, t0, t1, [1.25, 560, 800], [1.5, 760, 820], 1.0);
+  tl.set(R.monster, { opacity: 0 }, t0);
+  tl.fromTo(R.monster, { opacity: 0, y: 90, scale: .6 }, { opacity: 1, y: 0, scale: 1, duration: .7, ease: 'back.out(1.5)', immediateRender: false }, C.someone - .3);
+  tl.fromTo(R.mEyes, { scaleY: 0 }, { scaleY: 1, duration: .15, immediateRender: false }, C.someone + .55);
+  tl.fromTo(R.shadow, { scale: 1 }, { scale: 2.1, duration: 1.2, ease: 'power2.out', immediateRender: false }, C.someone - .2);
+  tl.to(R.eyes.pup, { x: 12, duration: .2 }, t0 + .5);
+  tl.to(R.eyes.lids, { scale: 1.25, duration: .2, ease: 'back.out(3)' }, C.someone + .6);
+}
+// M. watching you: close on the sleeper's eyes
+{
+  const t0 = C.watching - SH, t1 = C.fix - SH, cam = scene(t0, t1);
+  const R = bedroom(cam, 'dark', t0, t1);
+  gsap.set(R.monster, { opacity: 1 });
+  camera(cam, t0, t1, [2.7, 330, 1000], [3.0, 320, 995], 1.0);
+  tl.set(R.eyes.lids, { scale: 1.3 }, t0);
+  tl.fromTo(R.eyes.pup, { x: 4 }, { x: 13, duration: .12, yoyo: true, repeat: 5, immediateRender: false }, t0);
+  const sw = pa(cam, 'M372,930 q12,22 0,32 q-12,-10 0,-32Z', '#9fe6ff');
+  tl.fromTo(sw, { y: 0 }, { y: 30, duration: .8, ease: 'power1.in', immediateRender: false }, t0);
+  tl.fromTo(R.blanket, { y: 10 }, { y: -12, duration: .5, ease: 'power2.out', immediateRender: false }, t0);
+}
+// N + O + P. lights on: a wardrobe lands, clothes fly home, the chair is a chair, case closed
+{
+  const t0 = C.fix - SH, t1 = END + 1, cam = scene(t0, t1);
+  rr(cam, -800, -800, 2680, 1960, 0, 'url(#wallLit)');
+  rr(cam, -800, 1160, 2680, 1400, 0, '#3a2d8f'); rr(cam, -800, 1150, 2680, 16, 0, '#7d6ae0');
+  glow(cam, 120, 820, 260, '#ffd98a', .35);
+  // bed (left, partial) with the sleeper
+  rr(cam, -20, 850, 44, 310, 16, '#6b4cc9'); rr(cam, 0, 1040, 380, 84, 18, '#e9e6ff'); ell(cam, 96, 1022, 74, 30, '#fff');
+  sleeperHead(cam, 104, 982, 1);
+  const open = eyes(cam, 104, 990, .9, 26);
+  const shut = G(cam, { opacity: 0 });
+  for (const dx of [-24, 24]) pa(shut, `M${104 + dx - 13},990 Q${104 + dx},1002 ${104 + dx + 13},990`, 'none', { stroke: INK, 'stroke-width': 6, 'stroke-linecap': 'round' });
+  pa(cam, 'M56,1046 Q104,1008 156,1018 Q260,960 380,990 L380,1120 L56,1120Z', '#4a6bff');
+  const zz = G(cam, { opacity: 0 });
+  tx(zz, 190, 900, 'Z', 54, '#fff'); tx(zz, 240, 840, 'Z', 42, '#fff'); tx(zz, 280, 790, 'z', 34, '#fff');
+  // wardrobe: frame, interior, rail, hangers, shelves, doors (original flat design, no logo)
+  const W = G(cam);
+  rr(W, 396, 470, 348, 690, 14, '#f1eefc'); rr(W, 396, 470, 60, 690, 12, '#d6d0f2');
+  rr(W, 416, 492, 308, 644, 8, '#2c2366');
+  rr(W, 430, 540, 280, 10, 5, '#bdb6cf');
+  for (const x of [480, 570, 660]) pa(W, `M${x},548 L${x},560 M${x - 50},600 L${x},562 L${x + 50},600`, 'none', { stroke: '#bdb6cf', 'stroke-width': 6, 'stroke-linecap': 'round' });
+  rr(W, 416, 920, 308, 14, 4, '#d6d0f2'); rr(W, 416, 1040, 308, 14, 4, '#d6d0f2');
+  rr(W, 380, 452, 380, 26, 10, '#ffffff'); rr(W, 410, 1156, 30, 14, 4, '#bdb6cf'); rr(W, 700, 1156, 30, 14, 4, '#bdb6cf');
+  const dl = G(W), dr = G(W);
+  rr(dl, 400, 486, 170, 654, 8, '#f7f5ff'); rr(dl, 546, 780, 10, 70, 5, '#bdb6cf');
+  rr(dr, 570, 486, 170, 654, 8, '#fbfaff'); rr(dr, 584, 780, 10, 70, 5, '#bdb6cf');
+  pa(dr, 'M700,500 L736,500 L736,1130 L640,1130Z', '#ffffff', { opacity: .6 });
+  origin(dl, 400, 800); origin(dr, 740, 800); origin(W, 570, 1160);
+  const CP = chairPile(cam, 900, 1160, 1);
+  const cP = chairPile; // eslint quiet
+  const flash = rr(cam, -800, -800, 2680, 3400, 0, '#fff', { opacity: 0 });
+  const dim = rr(cam, -800, -800, 2680, 3400, 0, '#0b0726', { opacity: 0 });
+  tl.fromTo(flash, { opacity: .7 }, { opacity: 0, duration: .35, immediateRender: false }, t0);
+  tl.fromTo(W, { y: -1300 }, { y: 0, duration: .42, ease: 'power3.in', immediateRender: true }, C.fix + .02);
+  tl.fromTo(W, { scaleY: .9, scaleX: 1.06 }, { scaleY: 1, scaleX: 1, duration: .35, ease: 'back.out(3)', immediateRender: false }, C.fix + .44);
+  shake(C.fix + .44, 16);
+  tl.to(dl, { scaleX: .16, duration: .4, ease: 'back.out(1.6)' }, C.home - .2);
+  tl.to(dr, { scaleX: .16, duration: .4, ease: 'back.out(1.6)' }, C.home - .2);
+  tag('PAX', 600, 330, -6, '#ffc93b', C.pax, C.again - SH, { fg: INK, size: 84 });
+  // hoodies -> hangers (three) and shelf (one); jeans and towel -> shelves
+  const fly = (g, from, to, t, rot, sc = .78) => {
+    tl.to(g, { x: to[0] - from[0], duration: .55, ease: 'power1.inOut' }, t);
+    tl.to(g, { y: Math.min(to[1], from[1]) - from[1] - 160, duration: .27, ease: 'power2.out' }, t);
+    tl.to(g, { y: to[1] - from[1], duration: .28, ease: 'power2.in' }, t + .27);
+    tl.to(g, { rotation: rot, scale: sc, duration: .55, ease: 'power1.inOut' }, t);
+  };
+  const H = CP.it.h;
+  fly(H[3].g, H[3].c, [480, 660], C.hangers, 0); fly(H[2].g, H[2].c, [570, 660], C.hangers + .14, 0); fly(H[1].g, H[1].c, [660, 660], C.hangers + .28, 0);
+  fly(H[0].g, H[0].c, [500, 878], C.hangers + .5, 0, .62);
+  origin(CP.it.jeans, 808, 964); origin(CP.it.towel, 992, 830);
+  fly(CP.it.jeans, [808, 964], [620, 1002], C.shelves, 90, .55);
+  fly(CP.it.towel, [992, 830], [650, 862], C.shelves + .2, 90, .5);
+  // the empty chair gets a sparkle; the sleeper finally sleeps
+  const sp = G(cam, { opacity: 0 });
+  for (const [x, y, s] of [[860, 880, 26], [960, 760, 18], [820, 760, 14]]) pa(sp, `M${x},${y - s} Q${x},${y} ${x + s},${y} Q${x},${y} ${x},${y + s} Q${x},${y} ${x - s},${y} Q${x},${y} ${x},${y - s}Z`, '#fff');
+  origin(sp, 900, 820);
+  tl.fromTo(sp, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(3)', immediateRender: false }, C.again + .1);
+  tl.to(sp, { rotation: 20, duration: 2, ease: 'sine.inOut' }, C.again + .4);
+  tl.set(open.g, { opacity: 0 }, C.again); tl.set(shut, { opacity: 1 }, C.again);
+  tl.set(zz, { opacity: 1 }, C.again + .2); tl.fromTo(zz, { y: 20 }, { y: -40, duration: END - C.again, ease: 'none', immediateRender: false }, C.again + .2);
+  tag('JUST A CHAIR', 750, 1180, -5, '#3cf2a0', C.again + .15, C.closedCase + .3, { fg: INK, size: 50 });
+  camera(cam, t0, C.hangers, [1.3, 560, 790], [1.36, 580, 780], 1.0);
+  camera(cam, C.hangers, C.again, [1.45, 700, 800], [1.5, 690, 800], 1.1);
+  camera(cam, C.again, t1, [1.08, 530, 780], [1.12, 530, 780], 1.12);
+  tl.to(dim, { opacity: .35, duration: .2 }, C.closedCase + .2);
+  stamp('closed', C.closedCase + .2, t1, 520, 410, -10);
+  tl.set('#disc', { visibility: 'visible' }, C.closedCase + .6);
+}
+
+// ------------------------------------------------------------- captions (1-3 words, from timing.js)
+window.CAPTIONS.forEach(([t, text], i, a) => {
+  const d = html('cap', text);
+  tl.set(d, { visibility: 'visible' }, t);
+  tl.fromTo(d, { scale: .86 }, { scale: 1, duration: .14, ease: 'back.out(3)', immediateRender: false }, t);
+  if (a[i + 1]) tl.set(d, { visibility: 'hidden' }, a[i + 1][0]);
+  else tl.set(d, { visibility: 'hidden' }, END - .1);
+});
+tl.set({}, {}, END);
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+})();
+</script>
+</div>
+</body></html>

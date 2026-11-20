@@ -1,0 +1,12 @@
+[
+  ["question","Which stocks make the cut?","WHICH STOCKS MAKE THE CUT?"],
+  ["countdown","Pick your leaders.","PICK YOUR LEADERS"],
+  ["name","This is stock momentum: rank shares by how they've performed.","STOCK MOMENTUM"],
+  ["lookback","Use returns from month twelve through month two. Leave out the latest month.","MEASURE PAST RETURNS"],
+  ["rank","Sort the stocks by return, from strongest to weakest.","RANK THE STOCKS"],
+  ["baskets","The classic version buys the top group and shorts the bottom group.","BUY LEADERS · SHORT LAGGARDS"],
+  ["weights","In this example, both stocks in each group get equal weight.","EQUAL WEIGHT WITHIN EACH GROUP"],
+  ["rebalance","A month later, run the ranking again. If the leaders change, the basket changes.","REBALANCE MONTHLY"],
+  ["risk","What if yesterday's laggards rally harder? This example loses three points before costs.","WHEN MOMENTUM REVERSES"],
+  ["guide","Save the sequence: measure, rank, build the baskets, then rebalance.","MEASURE · RANK · REBALANCE"]
+]
