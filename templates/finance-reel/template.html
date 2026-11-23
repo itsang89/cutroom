@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8"><title>finance reel</title>
+<style>
+@font-face{font-family:'NotoHK';font-weight:100 900;src:url(assets/fonts/NotoSansHK.ttf) format('truetype')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b111c}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:NotoHK,sans-serif;color:#181818}
+#bg{position:absolute;inset:0;width:1080px;height:1920px}
+.fv{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#dim{position:absolute;inset:0;background:#000;opacity:0}
+#shade{position:absolute;inset:0;background:linear-gradient(#000a 0,#0000 340px,#0000 1300px,#000c 1920px)}
+#place{position:absolute;left:45px;top:300px;padding:8px 20px;background:#111d;color:#fff;font-size:40px;font-weight:900;border-left:10px solid #E82828;opacity:0}
+#place em{font-style:normal;color:#F8C828;margin-left:14px}
+/* brand chrome */
+#logo{position:absolute;left:42px;top:40px;width:150px;height:150px;border-radius:50%;background:#111;border:4px solid #fff;display:flex;align-items:center;justify-content:center}
+#logo b{font-size:84px;font-weight:900;color:#fff;line-height:1}
+#logo i{position:absolute;right:26px;top:30px;width:26px;height:26px;border-radius:50%;background:#E82828}
+#tag{position:absolute;left:45px;top:205px;display:flex;height:70px;font-size:44px;font-weight:900;line-height:70px}
+#tag span{padding:0 18px}#tag .a{background:#E82828;color:#fff}#tag .b{background:#fff;color:#E82828}
+#src{position:absolute;right:40px;top:48px;padding:10px 22px;background:rgba(70,72,88,.78);color:#fff;font-size:30px;font-weight:700;border-radius:4px;text-align:right;line-height:1.35}
+#src small{display:block;font-size:22px;font-weight:500;opacity:.85}
+/* hook */
+#hook{position:absolute;left:0;right:0;top:1120px;text-align:center}
+.hl{display:block;font-weight:900;line-height:1.18;paint-order:stroke fill;-webkit-text-stroke:12px #000;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55));opacity:0}
+.hl.gold{font-size:112px;color:#F8C828}
+.hl.white{font-size:100px;color:#F8F8F8}
+.hl.cyan{font-size:84px;color:#98E8F8}
+.hl r{color:#FF3B3B}.hl.cyan r{color:#F8C828}
+/* subtitles */
+#sub{position:absolute;left:60px;right:60px;top:1540px;text-align:center;font-size:56px;font-weight:900;color:#F8F8F8;paint-order:stroke fill;-webkit-text-stroke:10px #000;line-height:1.25}
+/* cards */
+.card{position:absolute;left:60px;top:360px;width:960px;background:#F8F8F8;box-shadow:16px 16px 0 #E82828;border-radius:6px;padding:40px 44px;opacity:0}
+.chip{display:inline-block;background:#E82828;color:#fff;font-size:54px;font-weight:900;padding:6px 22px;border-radius:4px}
+.ychip{display:inline-block;background:#F8C828;color:#111;font-size:48px;font-weight:900;padding:6px 18px;border-radius:4px;margin:0 14px 14px 0;opacity:0}
+.tk-name{font-size:58px;font-weight:900}.tk-name small{font-size:34px;color:#777;margin-left:14px}
+.tk-num{white-space:nowrap;font-size:210px;font-weight:900;line-height:1.05;letter-spacing:-4px;color:#111;font-variant-numeric:tabular-nums}
+.tk-chg{font-size:84px;font-weight:900;color:#E82828;margin:6px 0 30px}
+.tk-num small{font-size:72px;letter-spacing:0;margin-left:10px}
+.tl-row{display:flex;gap:28px;align-items:baseline;margin-top:26px;padding:24px 28px;background:#fff;border:3px solid #e6e6e6;border-radius:6px;opacity:0}
+.tl-row .d{flex:none;width:200px;font-size:44px;font-weight:900;color:#888}
+.tl-row .x{font-size:56px;font-weight:900}
+.tl-row.hl{background:#181818;border-color:#181818}.tl-row.hl .x{color:#fff}.tl-row.hl .d{color:#F8C828}
+.dd-title{font-size:50px;font-weight:900;margin-bottom:16px}
+.dd svg{display:block}
+.stamp{position:absolute;right:40px;top:150px;background:#E82828;color:#fff;font-size:92px;font-weight:900;padding:8px 30px;border:7px solid #fff;outline:5px solid #E82828;opacity:0}
+.note{position:absolute;right:44px;top:46px;font-size:26px;color:#888;border:2px solid #aaa;padding:2px 10px}
+.row{display:flex;align-items:center;gap:26px;margin-top:34px;padding:30px 28px;background:#fff;border:3px solid #e6e6e6;border-radius:6px;font-size:60px;font-weight:900;opacity:0}
+.row .x{flex:none;width:72px;height:72px;border-radius:50%;background:#E82828;color:#fff;font-size:50px;display:flex;align-items:center;justify-content:center}
+.mv{display:grid;grid-template-columns:250px 1fr 220px;align-items:center;gap:20px;margin-top:34px;opacity:0}
+.mv .nm{font-size:58px;font-weight:900;white-space:nowrap}
+.mv .bar{height:80px;border-radius:4px;transform-origin:left center}
+.mv .pc{font-size:68px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.mv .tg{grid-column:2/4;font-size:40px;font-weight:700;color:#555;margin-top:-10px}
+.pq{font-size:64px;font-weight:900;text-align:center;margin-bottom:34px}
+.vs{display:flex;align-items:center;justify-content:space-between}
+.opt{width:370px;height:330px;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:56px;font-weight:900;opacity:0}
+.opt .em{font-size:120px;line-height:1}
+.opt.a{border:8px solid #2F6FE8}.opt.b{border:8px solid #F8C828}
+.vsx{font-size:96px;font-weight:900;color:#E8A808;-webkit-text-stroke:3px #111;opacity:0}
+.inp{margin-top:40px;height:96px;border-radius:48px;background:#fff;border:3px solid #ddd;display:flex;align-items:center;padding:0 16px 0 34px;gap:20px;font-size:44px;font-weight:700;color:#444;opacity:0}
+.inp .send{margin-left:auto;width:70px;height:70px;border-radius:50%;background:#2F6FE8}
+.cta{margin-top:30px;text-align:center;font-size:58px;font-weight:900;color:#E82828;opacity:0}
+/* end card */
+#end{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;opacity:0}
+#end .big{width:300px;height:300px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;position:relative}
+#end .big b{font-size:170px;font-weight:900;color:#fff}
+#end .big i{position:absolute;right:50px;top:58px;width:52px;height:52px;border-radius:50%;background:#E82828}
+#end .nm{font-size:64px;font-weight:900;letter-spacing:8px}
+#end .dis{font-size:32px;color:#666}
+#end .cr{position:absolute;bottom:70px;left:60px;right:60px;text-align:center;font-size:24px;color:#999;line-height:1.5}
+#flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+</style>
+<script src="assets/vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<!--VIDEOS-->
+<div id="dim"></div><div id="shade"></div><div id="place"></div>
+<div id="cards" data-layout-allow-overlap></div>
+<div id="logo"><b></b><i></i></div>
+<div id="tag"><span class="a"></span><span class="b"></span></div>
+<div id="src"></div>
+<div id="hook"></div>
+<div id="sub"></div>
+<div id="end"><div class="big"><b></b><i></i></div><div class="nm"></div><div class="dis"></div><div class="cr"></div></div>
+<div id="flash"></div>
+<audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="__TOTAL__" data-track-index="30" data-volume="1"></audio>
+<script>
+const TL = __TIMELINE__;
+const $ = s => document.querySelector(s);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const back = x => { x = clamp(x, 0, 1); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const fmt = (v, dp = 0) => v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+
+// ---------------------------------------------------------------- chrome
+const B = TL.brand;
+$('#logo b').textContent = B.mark; $('#end .big b').textContent = B.mark;
+$('#tag .a').textContent = B.tag1; $('#tag .b').textContent = B.tag2;
+$('#end .nm').textContent = B.tag1 + ' · ' + B.tag2; $('#end .dis').textContent = TL.disclaimer; $('#end .cr').textContent = TL.credits;
+const srcHtml = s => `${s}<small>不構成投資建議</small>`;
+const vids = [...document.querySelectorAll('.fv')];
+const hookEls = TL.hook.lines.map(L => { const s = document.createElement('span'); s.className = 'hl ' + L.style; s.innerHTML = L.text; $('#hook').appendChild(s); return s; });
+
+// ---------------------------------------------------------------- cards
+const cardsEl = $('#cards');
+const at = (sc, k) => sc.lines[k].start;   // time of the k-th spoken line in a scene
+function el(cls, html, parent) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html || ''; (parent || cardsEl).appendChild(d); return d; }
+
+const builders = {
+  ticker(sc, c) {
+    const card = el('card');
+    card.innerHTML = `<div class="tk-name">${c.name}<small>${c.code}</small></div><div class="tk-num"><span>${fmt(c.from, c.dp)}</span><small>${c.unit || ''}</small></div><div class="tk-chg" style="color:${c.color || '#E82828'}">${c.change}　${c.pct}</div><div class="chips"></div>`;
+    const num = card.querySelector('.tk-num span');
+    const chips = c.chips.map(ch => el('ychip', ch.text, card.querySelector('.chips')));
+    return t => {
+      const p = ease((t - sc.start - .3) / 1.4);
+      num.textContent = fmt(c.from + (c.to - c.from) * p, c.dp);
+      num.style.color = p > .02 ? (c.color || '#E82828') : '#111';
+      c.chips.forEach((ch, i) => pop(chips[i], t - at(sc, ch.at)));
+      return card;
+    };
+  },
+  drawdown(sc, c) {
+    const card = el('card dd');
+    const W = 872, H = 640, pad = 30;
+    const lo = c.now * .96, hi = c.high * 1.02;
+    const y = v => pad + (hi - v) / (hi - lo) * (H - 2 * pad);
+    const x = i => 20 + i / (c.path.length - 1) * (W - 120);
+    const pts = c.path.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    const bear = c.high * .8, last = c.path.length - 1, hiIdx = c.path.indexOf(c.high);
+    const drop = ((c.high - c.now) / c.high * 100).toFixed(1);
+    card.innerHTML = `<div class="dd-title">${c.title}</div>
+      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+        <line x1="0" x2="${W}" y1="${y(c.high)}" y2="${y(c.high)}" stroke="#999" stroke-width="3" stroke-dasharray="12 10"/>
+        <text x="${x(hiIdx) + 16}" y="${y(c.high) - 14}" font-size="34" font-weight="900" fill="#555">${c.high_label} ${fmt(c.high, c.dp)}</text>
+        <g class="bearline" opacity="0"><rect x="0" y="${y(bear)}" width="${W}" height="${H - y(bear)}" fill="#E82828" opacity=".1"/>
+          <line x1="0" x2="${W}" y1="${y(bear)}" y2="${y(bear)}" stroke="#E82828" stroke-width="4" stroke-dasharray="14 10"/>
+          <text x="10" y="${y(bear) + 44}" font-size="34" font-weight="900" fill="#E82828">-20% 熊市線</text></g>
+        <polyline class="ln" points="${pts}" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle class="dot" cx="${x(last)}" cy="${y(c.now)}" r="16" fill="#E82828" opacity="0"/>
+        <g class="brk" opacity="0"><line x1="${W - 40}" x2="${W - 40}" y1="${y(c.high)}" y2="${y(c.now)}" stroke="#E82828" stroke-width="6"/>
+          <text x="${W - 60}" y="${(y(c.high) + y(c.now)) / 2}" font-size="58" font-weight="900" fill="#E82828" text-anchor="end">-${drop}%</text></g>
+        <text class="nowt" x="${x(last) - 34}" y="${y(c.now) + 14}" font-size="44" font-weight="900" fill="#E82828" text-anchor="end" opacity="0">${fmt(c.now, c.dp)}</text>
+      </svg><div class="stamp">${c.stamp}</div><div class="note">${c.note}</div>`;
+    const ln = card.querySelector('.ln'), len = ln.getTotalLength();
+    ln.style.strokeDasharray = len;
+    const q = s => card.querySelector(s), stamp = q('.stamp');
+    return t => {
+      const t0 = sc.start + .3;
+      ln.style.strokeDashoffset = len * (1 - ease((t - t0) / 2.2));
+      const done = t - t0 - 2.2;
+      q('.dot').setAttribute('opacity', done > 0 ? 1 : 0);
+      q('.dot').setAttribute('r', 16 + 5 * Math.sin(Math.max(0, done) * 6));
+      q('.nowt').setAttribute('opacity', clamp(done / .3, 0, 1));
+      q('.bearline').setAttribute('opacity', clamp((t - at(sc, c.stamp_at)) / .3, 0, 1));
+      q('.brk').setAttribute('opacity', clamp((t - at(sc, c.stamp_at + 1)) / .3, 0, 1));
+      const s = t - at(sc, c.stamp_at) - .5;
+      stamp.style.opacity = s > 0 ? 1 : 0;
+      stamp.style.transform = `rotate(-6deg) scale(${s > 0 ? 1 + 1.2 * (1 - ease(s / .18)) : 1})`;
+      return card;
+    };
+  },
+  timeline(sc, c) {
+    const card = el('card');
+    card.innerHTML = `<div class="chip">${c.header}</div>`;
+    const rows = c.rows.map(r => el('tl-row' + (r.hl ? ' hl' : ''), `<div class="d">${r.date || ''}</div><div class="x">${r.text}</div>`, card));
+    return t => { c.rows.forEach((r, i) => slide(rows[i], t - at(sc, r.at))); return card; };
+  },
+  checklist(sc, c) {
+    const card = el('card');
+    card.innerHTML = `<div class="chip">${c.header}</div>`;
+    const rows = c.rows.map(r => el('row', `<div class="x">✖</div><div>${r.text}</div>`, card));
+    return t => { c.rows.forEach((r, i) => slide(rows[i], t - at(sc, r.at))); return card; };
+  },
+  movers(sc, c) {
+    const card = el('card');
+    card.innerHTML = `<div class="chip">${c.header}</div>`;
+    const max = Math.max(...c.rows.map(r => Math.abs(r.pct)));
+    const rows = c.rows.map(r => {
+      const col = r.pct < 0 ? '#E82828' : '#1FA34A';
+      const d = el('mv', `<div class="nm">${r.name}</div><div class="bar" style="background:${col}"></div><div class="pc" style="color:${col}">${r.pct > 0 ? '+' : ''}${r.pct.toFixed(1)}%</div><div class="tg">${r.tag}</div>`, card);
+      d.style.gridTemplateRows = 'auto auto';
+      return { d, bar: d.querySelector('.bar'), w: Math.abs(r.pct) / max };
+    });
+    return t => {
+      c.rows.forEach((r, i) => {
+        const dt = t - at(sc, r.at);
+        rows[i].d.style.opacity = dt > 0 ? 1 : 0;
+        rows[i].bar.style.transform = `scaleX(${rows[i].w * ease(dt / .6)})`;
+      });
+      return card;
+    };
+  },
+  poll(sc, c) {
+    const card = el('card');
+    card.innerHTML = `<div class="pq">${c.question}</div><div class="vs">
+      <div class="opt a"><div class="em">${c.a.emoji}</div>${c.a.label}</div><div class="vsx">VS</div>
+      <div class="opt b"><div class="em">${c.b.emoji}</div>${c.b.label}</div></div>
+      <div class="inp"><span class="ty"></span><span class="cur">|</span><div class="send"></div></div><div class="cta">${c.cta}</div>`;
+    const q = s => card.querySelector(s);
+    return t => {
+      const t0 = sc.start + .2;
+      pop(q('.opt.a'), t - t0 - .2); pop(q('.vsx'), t - t0 - .45); pop(q('.opt.b'), t - t0 - .7);
+      const ti = t - at(sc, c.cta_at) + .9;
+      q('.inp').style.opacity = ti > 0 ? 1 : 0;
+      q('.ty').textContent = c.typing.slice(0, clamp(Math.floor(ti / .12), 0, c.typing.length));
+      q('.cur').style.opacity = Math.floor(t * 3) % 2;
+      pop(q('.cta'), t - at(sc, c.cta_at));
+      return card;
+    };
+  }
+};
+function pop(e, dt) { e.style.opacity = dt > 0 ? 1 : 0; e.style.transform = `scale(${dt > 0 ? back(dt / .3) : .6})`; }
+function slide(e, dt) { e.style.opacity = clamp(dt / .25, 0, 1) * (dt > 0 ? 1 : 0); e.style.transform = `translateX(${(1 - ease(dt / .3)) * 60}px)`; }
+const scenes = TL.scenes.map(sc => ({ sc, draw: sc.card ? builders[sc.card.type](sc, sc.card) : null }));
+
+// ---------------------------------------------------------------- background: falling candles on a dark grid
+const bg = $('#bg'), g = bg.getContext('2d');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const candles = []; { let v = 0; for (let i = 0; i < 90; i++) { const o = v, c = v + (rnd() - .6) * 70; candles.push([o, c, Math.max(o, c) + rnd() * 26, Math.min(o, c) - rnd() * 26]); v = c; } }
+function drawBg(t, dim) {
+  const grd = g.createLinearGradient(0, 0, 0, 1920);
+  grd.addColorStop(0, '#16233a'); grd.addColorStop(1, '#070b13');
+  g.fillStyle = grd; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(120,160,220,.08)'; g.lineWidth = 2;
+  const off = (t * 30) % 90;
+  for (let x = -off; x < 1080; x += 90) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); }
+  for (let y = 0; y < 1920; y += 90) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  // candles march left while the whole chart sinks: the market falling under the cards
+  const step = 48, sx = 1080 - t * 70;
+  // keep the visible candles centred on y≈1250 so the falling chart never leaves the frame
+  const vis = candles.filter((_, i) => { const x = sx + i * step - 1100; return x > -40 && x < 1120; });
+  const mid = vis.length ? vis.reduce((a, c) => a + (c[0] + c[1]) / 2, 0) / vis.length : 0;
+  const base = 1250 + mid;
+  g.globalAlpha = .85 - .4 * dim;
+  candles.forEach(([o, c, h, l], i) => {
+    const x = sx + i * step - 1100; if (x < -40 || x > 1120) return;
+    g.fillStyle = g.strokeStyle = c < o ? '#E83838' : '#20B060';
+    g.lineWidth = 4; g.beginPath(); g.moveTo(x + 16, base - h); g.lineTo(x + 16, base - l); g.stroke();
+    g.fillRect(x, base - Math.max(o, c), 32, Math.max(6, Math.abs(o - c)));
+  });
+  g.globalAlpha = 1;
+  g.fillStyle = 'rgba(232,40,40,.07)'; g.font = '900 300px NotoHK'; g.textAlign = 'center';
+  g.fillText('HSI', 540, 1420 + Math.sin(t * .5) * 10);
+}
+
+// ---------------------------------------------------------------- frame
+function renderAt(t) {
+  let cur = null;
+  for (const s of scenes) if (t >= s.sc.start && t < s.sc.end) cur = s;
+  drawBg(t, cur ? 1 : 0);
+  // footage: slow push-in per clip; dim it while a card is up; credit + place chip follow the live clip
+  vids.forEach(v => { const s = +v.dataset.start, d = +v.dataset.duration; v.style.transform = `scale(${1.02 + .08 * clamp((t - s) / d, 0, 1)})`; });
+  const clip = cur ? cur.sc.clip : (t < TL.scenes[0].start ? TL.hook.clip : null);
+  const chip = cur ? cur.sc.chip : (clip && clip.chip);
+  $('#dim').style.opacity = cur && cur.sc.card ? .5 : .1;
+  $('#src').innerHTML = srcHtml(clip && !(cur && cur.sc.card) ? '片段來源：' + clip.credit : TL.source);
+  $('#place').innerHTML = chip || ''; $('#place').style.opacity = chip && !(cur && cur.sc.card) ? 1 : 0;
+  $('#flash').style.opacity = 1 - clamp(t / .45, 0, 1);
+  // hook: lines pop in staggered, then leave
+  const H = TL.hook;
+  hookEls.forEach((e, i) => {
+    const dt = t - H.start - i * .18;
+    const vis = dt > 0 && t < H.end;
+    e.style.opacity = vis ? 1 : 0;
+    e.style.transform = `scale(${vis ? back(dt / .3) : 1})`;
+  });
+  // cards: enter with a pop, grey out in the last .35 s, hard cut
+  for (const s of scenes) {
+    if (!s.draw) continue;
+    const card = s.draw(t);
+    if (s !== cur) { card.style.opacity = 0; continue; }
+    const dt = t - s.sc.start, left = s.sc.end - t;
+    card.style.opacity = left < .35 ? .45 : 1;
+    card.style.transform = `translateY(${(1 - ease(dt / .35)) * 120}px) scale(${.92 + .08 * ease(dt / .35)})`;
+  }
+  // subtitles
+  let txt = '';
+  if (cur) for (const L of cur.sc.lines) for (const c of L.subs) if (t >= c.start && t < c.end + .12) txt = c.text;
+  $('#sub').textContent = txt;
+  // end card
+  const e = t - TL.end_at;
+  $('#end').style.opacity = e > 0 ? 1 : 0;
+  $('#end .big').style.transform = `scale(${e > 0 ? back(e / .4) : 1})`;
+}
+const tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+tl.to({}, { duration: TL.total });
+window.__timelines = { main: tl };
+window.addEventListener('hf-seek', ev => renderAt(ev.detail.time));
+document.fonts.ready.then(() => renderAt(0));
+renderAt(0);
+</script>
+</div>
+</body></html>
