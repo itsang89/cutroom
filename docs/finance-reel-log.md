@@ -14,6 +14,12 @@ What this means:
 4. Use **subtle background music**. v1's synthesised pad didn't count.
 5. Next topic: Jensen Huang.
 
+### 2026-11-23 · on the Anthropic IPO reel
+
+> the reels looks good, the voice over pausing is a bit weird and some of the pronunciation is not good some words is pronouced wrongly and it immeiately make let viewers things that it is ai generated .
+
+Keep the visual format. On the next reel, listen to the full Cantonese read before rendering. Check pauses within and between phrases, and listen closely to company names, English words, tickers, and prices. Rewrite awkward phrases or adjust their breaks, then regenerate and listen to the affected lines in context. Flag any remaining pronunciation issues for review.
+
 ## Runs: what we tried and learned
 
 ### 2026-11-23 · v2 Jensen Huang resigns (`output/2026-11-23-finance-jensen-resign/`)
@@ -48,3 +54,9 @@ Result: `final.mp4`, 61.8 s, 1080×1920, 30 fps, H.264/AAC, −14.5 LUFS. 9 foot
 - **Rights.** News-channel footage (Reuters, CNBC, WSJ) is copyrighted. A credit isn't a licence. HK has no broad fair use, only fair dealing for news reporting, which is narrow. Settle this before publishing; Isaac deferred sourcing and rights. NVIDIA keynote footage is lower risk but still copyrighted.
 - **Defamation.** Keep alleged claims attributed ("報道指"). Never state the spy claim as fact.
 - **Brand.** `財動 · 美股快訊` is still a placeholder.
+
+### 2026-11-23 · Anthropic IPO reversal (`output/2026-11-23-finance-anthropic/`)
+
+- **Editorial cutoff.** Hong Kong afternoon before the 23 November US session. ANT closed Friday at US$88.91, down 8.5% on the day. The same close was 7.1% above the US$83 offer and 20.3% below the US$111.50 first trade. Cboe and MIAX confirmed the scheduled Monday options listing. Source links, calculations and footage credits are in `editorial.md` beside the render.
+- **Production.** Reused Cantonese WanLung at +10%, the finance-reel cards and Kevin MacLeod’s CC BY 4.0 bed. Used seven cuts from real 19 November listing footage. The snapshot pass identified unrelated captions baked into one clip, which was replaced with clean coverage of the ceremony.
+- **Delivery.** `final.mp4` is 54.20 s at 1080×1920, 30 fps, H.264/AAC and −14.5 LUFS. The HyperFrames check passed and decoded frames confirmed the cards, subtitles and end card. Footage clearance and human review are pending.

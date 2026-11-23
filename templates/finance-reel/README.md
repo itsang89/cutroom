@@ -2,6 +2,8 @@
 
 Turns a finance news brief into a 50–60 s Cantonese vertical reel. The format is copied from 動媒 Don Media (see `docs/research-donmedia.md`): a result-first hook, one card per beat, burned-in subtitles, a poll question, and a white end card. Cost: $0.
 
+Read [Isaac's reel feedback](../../docs/finance-reel-log.md) before starting a new reel.
+
 ## Run
 
 From the repo root, run each step outside the sandbox. edge-tts needs network access and uv's cache, and HyperFrames needs Chromium.
@@ -14,6 +16,7 @@ templates/finance-reel/render.sh output/<run-id>            # writes final.mp4 +
 
 - `build.py` prints the start time of every line. Aim for 50–60 s.
 - Voice clips are cached by voice + rate + text, so editing one line regenerates only that line.
+- Listen to the narration before rendering. Check that pauses follow natural Cantonese phrasing, and check pronunciation of names, English words, tickers, and prices. Rewrite or re-punctuate awkward lines, rebuild, and listen to the revised read in context.
 - Stills before you render: `hyperframes snapshot output/<run-id> --at 1.6,12,21.5`. See `render.sh` for the binary path.
 
 ## story.json
