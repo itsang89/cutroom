@@ -1,6 +1,6 @@
 [project]
-name = "ai-marketing-video-pipeline"
+name = "cutroom"
 version = "0.1.0"
-description = "Pipelines that turn a marketing brief into vertical short-form videos (Shorts/Reels)."
+description = "A lab for AI video editing: tool evals and workflows that make vertical videos."
 requires-python = ">=3.12"
 dependencies = []

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "runs/flat-mystery/2026-11-20-I-ikea/index.html"
+        ],
+        "createdAt": "2026-11-20T02:08:33.325Z",
+        "reason": "kurzgesagt skill spec requires blurred halos on bodies (SKILL.md 'a blurred halo'); caption text-shadow is for legibility over video"
+      }
+    ]
+  }
+}
