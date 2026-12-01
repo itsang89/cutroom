@@ -1,14 +1,19 @@
-# Template: 3d-story
+---
+name: 3d-story
+description: Create or revise a vertical 3D cartoon story with custom Three.js shots, narrated captions, and a twist.
+---
 
-Source run: `runs/3d-story/2026-11-20-A2-ikea` (IKEA, 2026-11-20). Example files here are that run's IKEA version: replace the story, keep the machinery. Where the recipe says to copy from the run folder, copy from `workflows/3d-story/` instead. Generated files (audio, renders, `timing.js`, `timeline.json`, B2's `index.html`) and vendored libs are not stored here; the steps regenerate or copy them from `tools/claude-animation-skills/kit`.
+# 3D story
+
+Work from the Cutroom repository root. Read `CLAUDE.md` and use `workflows/3d-story/` for the reusable files. The checked-in examples use IKEA. Adapt the story and brand in the run copy.
 
 ## Recipe (Format A: 3D cartoon "Zack D." short for any brand)
 
-Skill: `/zach-d-films` (`.claude/skills/zach-d-films` → `tools/claude-animation-skills/skills/zach-d-films`). Template for new runs: **copy this folder's files, not the bare engine**, because it carries the fixes.
+Skill: `/zach-d-films` (`.claude/skills/zach-d-films` → `tools/claude-animation-skills/skills/zach-d-films`). Copy the checked-in overrides onto the tool engine in the run folder.
 
 ### 0. Variables
 ```bash
-ROOT="/Users/isaac/VibeCode/AI Agent/AI Marketing Video Pipline"
+ROOT="$PWD"
 R="$ROOT/runs/3d-story/<YYYY-MM-DD>-A-<brand>"          # must not exist
 KIT="$ROOT/tools/claude-animation-skills/kit"; PY="$KIT/.venv/bin/python"
 T="$ROOT/workflows/3d-story"                     # template
@@ -21,7 +26,8 @@ T="$ROOT/workflows/3d-story"                     # template
 
 ### 2. Project (10 s)
 ```bash
-cp -R "$ROOT/.claude/skills/zach-d-films/engine" "$R"
+mkdir -p "$(dirname "$R")"
+cp -R "$ROOT/tools/claude-animation-skills/skills/zach-d-films/engine" "$R"
 ln -s "$(cd "$KIT" && pwd -P)/node_modules" "$R/node_modules"
 cp "$T/render.mjs" "$T/index.html" "$T/sheet.py" "$T/sfx.py" "$R/"
 cp "$T/src/main.js" "$T/src/props.js" "$T/src/shots.js" "$R/src/"
@@ -36,7 +42,7 @@ What the copied files fix compared with the stock engine:
 ### 3. Voice + word timings (20 s)
 ```bash
 cd "$R"; mkdir -p audio/tmp
-TMPDIR=$PWD/audio/tmp "$PY" ../../../.claude/skills/stick-figure/engine/tools/tts_kokoro.py am_michael 0.95 | tee voice.log
+TMPDIR=$PWD/audio/tmp "$PY" "$ROOT/tools/claude-animation-skills/skills/stick-figure/engine/tools/tts_kokoro.py" am_michael 0.95 | tee voice.log
 cp audio/vo_kokoro.wav audio/vo.wav
 "$PY" "$KIT/words.py" audio/vo.wav script.json | tee -a voice.log
 ```
@@ -75,7 +81,7 @@ ffmpeg -v error -y -i silent.mp4 -i audio/vo.wav -i audio/effects.wav -filter_co
 ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,duration,nb_read_frames,sample_rate -show_entries format=duration -of json final.mp4 > verify.log
 ffmpeg -v error -y -i final.mp4 -vf "select='not(mod(n\,112))',scale=360:640,tile=3x3" -frames:v 1 contact.png   # 112 ≈ frames/9
 ```
-Open `contact.png` and spot-check any shot it skipped, including the end card. Then write `notes.md` in this format.
+Open `contact.png` and spot-check any shot it skipped, including the end card. Record the result in the run's `notes.md` and log the video run per `CLAUDE.md`.
 
 ### Files edited this run
 `script.json`, `script.md`, `src/shots.js` (rewritten: 16 shots), `index.html` (end card position), new `sfx.py` and `sheet.py`. `render.mjs`, `src/main.js` and `src/props.js` were copied unchanged from 2026-11-19-A-ikea.

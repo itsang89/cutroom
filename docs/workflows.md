@@ -1,6 +1,6 @@
 # Workflows: shared stack and status
 
-One section per workflow: what it is, its tools, time, cost and score. The code and the step-by-step recipe live in `workflows/<name>/`, where `README.md` is the recipe. Each run's log is `runs/<workflow>/<run-id>/notes.md` (git-ignored). For a new run, copy the workflow and change the story. Tool choices per job are in [tools/REGISTRY.md](../tools/REGISTRY.md).
+One section per workflow: what it is, its tools, time, cost and score. Recipe links are in the [workflow index](../README.md#workflows). Reusable code and templates live in `workflows/<name>/`. Each run's log is `runs/<workflow>/<run-id>/notes.md` (git-ignored). For a new run, copy the workflow and change the story. Tool choices per job are in [tools/REGISTRY.md](../tools/REGISTRY.md).
 
 Why these formats: [research-reels-watched.md](research/research-reels-watched.md). Original plan: [plan.md](history/plan.md).
 
@@ -14,7 +14,7 @@ Why these formats: [research-reels-watched.md](research/research-reels-watched.m
 | Parakeet | `kit/words.py` | Word timestamps for captions and bubble timing |
 | ffmpeg / ffprobe | Homebrew | Mux voice + picture, loudnorm to −14 LUFS, scale to 1080x1920, verify |
 
-Skills live in `.claude/skills/` (symlinks into `tools/`, git-ignored). Setup steps: `plan.md` → Setup.
+Workflow skills live in `.agents/skills/`. Tool skill symlinks live in `.claude/skills/` and are git-ignored. Setup steps: `plan.md` → Setup.
 
 ## Shared steps (every format)
 
@@ -30,6 +30,9 @@ Skills live in `.claude/skills/` (symlinks into `tools/`, git-ignored). Setup st
 - **Paths with spaces:** the stock `render.mjs` resolves its own path as a URL, which leaves `%20` in it. Fix the copied renderer to use a filesystem path.
 - **Sandbox:** headless Chromium fails to register a Mach port inside the agent sandbox, so renders need escalation. npm cache writes also need it (or `--offline`).
 - **Parallel Kokoro:** two runs collide on eSpeak's shared temp dir. Give each its own temp dir.
+- **Memory:** Cloudroom stops a thread whose process tree passes half of RAM (8 GB here). Local ML models over that (VoxCPM2 ≈ 9.5 GB) fail with exit 137. Run them in Isaac's own Terminal.
+- **Metal:** no GPU (MPS/MLX) inside the agent sandbox. CPU only unless escalated or run in Isaac's Terminal.
+- **`git clone`** fails in the sandbox (hook-template copy). Download the GitHub tarball instead.
 - Playwright reinstall: see `plan.md` → Setup.
 
 ## Format A: 3D cartoon "what if" (Zack D. Films style)
@@ -79,4 +82,4 @@ Status: IKEA v1 done 2026-11-20, self-score 7/10, awaiting review.
 
 ## Cantonese football press-conference satire
 
-[Workflow and tools](../workflows/football-presser/README.md). Original script → Cantonese TTS or recorded phrase takes → cue sheet → photographic prototype or aligned talking-head footage → burned-in captions and FFmpeg export. The tested still-photo animation and accent auditions cost USD 0.00. The performance path can reuse the same captions with a more natural face.
+[Workflow and tools](../.agents/skills/football-presser/SKILL.md). Original script → Cantonese TTS or recorded phrase takes → cue sheet → photographic prototype or aligned talking-head footage → burned-in captions and FFmpeg export. The tested still-photo animation and accent auditions cost USD 0.00. The performance path can reuse the same captions with a more natural face.

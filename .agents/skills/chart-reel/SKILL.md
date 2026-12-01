@@ -1,4 +1,11 @@
+---
+name: chart-reel
+description: Build a narrated vertical chart explainer from a data brief using line charts, bars, or comparison grids.
+---
+
 # Chart reel
+
+Work from the Cutroom repository root. Read `CLAUDE.md` and use `workflows/chart-reel/` for the reusable files.
 
 Create a vertical, narrated explainer from a JSON brief and data. Use it for tactics that benefit from a chart, comparison, or before-and-after. The template generates new narration, timed captions, charts, and cue sounds. It runs locally without a reference video, account, or paid API.
 
@@ -20,7 +27,7 @@ From the repository root, use a Python environment with Pillow already available
 python3 workflows/chart-reel/build.py workflows/chart-reel/example.json runs/chart-reel/onboarding-checks
 ```
 
-Copy [example.json](example.json) and edit it for a new topic. Give a new brief a new output folder so you keep the prior reel.
+Copy [example.json](../../../workflows/chart-reel/example.json) and edit it for a new topic. Give a new brief a new output folder so you keep the prior reel.
 
 | Field | What to supply |
 | --- | --- |
@@ -44,4 +51,4 @@ The final MP4 is 1080×1920 H.264/AAC at 30 fps. The output folder holds the bri
 | `preview` | Reads the saved timeline and produces a contact sheet |
 | `render` | Reads the saved timeline and voice, mixes fresh cue sounds, and writes `reel.mp4` and the contact sheet |
 
-For every video run, record agent token usage and direct cost in [the video usage log](../../docs/video-usage.md).
+For every video run, record agent token usage and direct cost in [the video usage log](../../../docs/video-usage.md).

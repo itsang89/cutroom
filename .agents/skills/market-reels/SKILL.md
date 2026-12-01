@@ -1,4 +1,11 @@
+---
+name: market-reels
+description: Build a vertical chart-pattern or trading-strategy explainer using the Double Bottom or Stock Momentum renderer.
+---
+
 # Market reels
+
+Work from the Cutroom repository root. Read `CLAUDE.md` and use `workflows/market-reels/` for the reusable files.
 
 A local production workflow for chart-pattern and trading-strategy explainers. The saved examples are **Double Bottom**, which follows a single synthetic price chart, and **Stock Momentum**, which compares six fictional stocks across two rankings.
 
@@ -25,9 +32,9 @@ Append `voice`, `preview`, or `render` to run a stage separately. `voice` writes
 
 Use `--cues path/to/cues.json` with `voice` or the full build to rewrite the script and headings while using the example’s scene keys. Each row specifies the scene key, the spoken sentence or sentences, and the heading. Visuals are topic-specific. To make a new pattern or strategy, adapt the closest scene renderer and its synthetic data, then update the script and timed reveals together. The shared code handles captions, lighting, score synthesis, and encoding.
 
-- [Double Bottom script](double-bottom.json) and [renderer](double_bottom.py)
-- [Stock Momentum script](momentum.json) and [renderer](momentum.py)
+- [Double Bottom script](../../../workflows/market-reels/double-bottom.json) and [renderer](../../../workflows/market-reels/double_bottom.py)
+- [Stock Momentum script](../../../workflows/market-reels/momentum.json) and [renderer](../../../workflows/market-reels/momentum.py)
 
 The double-bottom example uses a close above the neckline and a projected measured move. The momentum example illustrates monthly rankings from prior months 12 through 2 and separates the long and short baskets. [TradingView](https://www.tradingview.com/support/solutions/43000690659-chart-pattern-double-bottom/) · [OANDA](https://www.oanda.com/us-en/skills-and-insights/education/technical-analysis/price-charts-and-candlesticks/mastering-chart-patterns-trade-double-top-and-double-bottom/) · [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_10_port_form_pr_12_2.html)
 
-Keep generated media in `runs/market-reels/<run-id>/`. Review the MP4 and record each video render in [the usage log](../../docs/video-usage.md).
+Keep generated media in `runs/market-reels/<run-id>/`. Review the MP4 and record each video render in [the usage log](../../../docs/video-usage.md).

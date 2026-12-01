@@ -1,4 +1,11 @@
+---
+name: football-presser
+description: Script, audition, or render a Cantonese football press-conference parody with a portrait or recorded performance.
+---
+
 # Cantonese football press-conference parody
+
+Work from the Cutroom repository root. Read `CLAUDE.md` and use `workflows/football-presser/` for the reusable files.
 
 The episode starts with a manager already at the mic. One locked shot carries the whole answer. Write an admission, an excuse, then an absurdly specific punchline. Split the captions at natural breaks, usually 6–14 Traditional Chinese characters. Keep the voice dry and leave a beat before the payoff.
 
@@ -55,9 +62,11 @@ Start with a 6–8 second moving shot for the approved audition lines. Frame an 
 
 The opening of the Carrick Short holds one angle across the first answer. The dialogue opens with a direct admission, then shifts into a defense while the face and gaze keep moving. The Arteta, Ronaldo and Pochettino Shorts also keep the speaker large and captions to one line at a time. For the bench joke, open on the reporter's question as the manager repeats it, move straight into the shoelace excuse, and save the pause for the board's substitution.
 
-Record the shot or generate it through fal.ai. If the source has a different voice, pair the moving source and the approved master in [Sync Lipsync 2 Pro on fal](https://fal.ai/models/fal-ai/sync-lipsync/v2/pro). Use the same master for lip-sync and export. Align the clip from frame zero and make sure it covers the entire audio track. Watch the clip at normal speed for mouth closures, gaze, and jaw movement before making the full version.
+Record the shot or start with a supplied performance. If the source has a different voice, pair the moving source and the approved master in [Sync Lipsync 2 Pro on fal](https://fal.ai/models/fal-ai/sync-lipsync/v2/pro). Use the same master for lip-sync and export. Align the clip from frame zero and make sure it covers the entire audio track. Watch the clip at normal speed for mouth closures, gaze, and jaw movement before making the full version.
 
 ```sh
 python workflows/football-presser/render.py "$run_dir" --performance path/to/aligned-talking-head.mp4
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -of compact "$run_dir/presser.mp4"
 ```
+
+Log the video run in `docs/video-usage.md` per `CLAUDE.md`.
