@@ -17,7 +17,7 @@ This workflow makes a short block-avatar story in the November 2026 “In This T
 
 ## Quality benchmark
 
-The first complete pilot uses a simple Pillow renderer and Kokoro delivery. The later [Blender opener evaluation](../../../tools/evals/2026-12-02-huss-opener.md) measures the actual November 13 source against that pilot. It tests a higher-quality camera and lighting setup with the first six timed exhalations.
+The first complete pilot uses a simple Pillow renderer and Kokoro delivery. The later [Blender opener evaluation](../../../tools/evals/2026-12-02-huss-opener.md) tracks the upgrade toward the November 13 reference: an R6-style Blender Cycles opener, ear-checked Gemini TTS chant tests, clean music-free trimmed reference chant assets (`runs/huss-town/reference-audit/trimmed/`), and the current pickup checklist (full R6 episode build + music selection next).
 
 ## Make another episode
 
