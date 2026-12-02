@@ -67,16 +67,8 @@ Scanned all 11 chant occurrences in `runs/huss-town/reference-audit/reference.mp
 - **Rights reminder:** Because these trims come from @larpniverse's audio, clear rights or attach their Original Sound on TikTok when publishing—or later swap in a 2-second human voice recording run through the same grid/EQ pipeline (`runs/tool-evals/2026-12-02-huss-gemini-sound/build_v3.py`), or fall back to `gemini-opener-v3.mp4`.
 - **Background music check (deferred):** Tested Kevin MacLeod CC BY 4.0 `Monkeys_Spinning_Monkeys.mp3` (saved locally in `assets/music/`, exported as `trimmed-opener-music.mp4`). Isaac rejected this track ("not this music, we work on that later").
 
-## Progress summary & pickup checklist
+## Full episode workflow
 
-**Done / locked**
-1. Reference rhythm & acoustics measured (`2.244 / 2.445 / 2.646 s`, repeated `+0.968 s`).
-2. 4.53 s R6-style Blender Cycles opener rendered and retimed (`runs/tool-evals/2026-12-02-huss-original-sound/picture.mp4`, source frames in `runs/tool-evals/2026-12-02-huss-r6/frames/`).
-3. Clean, music-free trimmed chant assets ready (`runs/huss-town/reference-audit/trimmed/huss-double-clean.wav`, `huss-single-clean.wav`) plus independent Gemini v3 fallback (`runs/tool-evals/2026-12-02-huss-gemini-sound/gemini-opener-v3.mp4`).
-4. Direct audio listening verified via agent `read_file` on WAVs (future audio iterations can be auditioned by ear before asking Isaac).
+The [Huss Town recipe](../../.agents/skills/huss-town/SKILL.md) builds an editable Blender scene, a shared voice and action timeline, and a captioned 30 fps export. The approved source trims are the default. The drill uses the clean double triplet and the payoff uses the clean single triplet. The measured attacks in each trim drive the action and captions.
 
-**Next steps (pick up here)**
-1. **Expand R6 Blender scene into a full episode:** Port the R6 rig, lighting, cameras, and center word captions from the opener (`runs/tool-evals/2026-12-02-huss-r6/`) into a repeatable full-episode pipeline in `workflows/huss-town/` (replacing the flat Pillow pilot renderer).
-2. **Wire in the approved chant timing:** Align drill and rescue three-beat actions cleanly to `huss-single-clean.wav` / `huss-double-clean.wav` (with an easy swap flag for an original recorded or Gemini v3 chant).
-3. **Find the right background music:** Source a better-fitting royalty-free music bed (not `Monkeys_Spinning_Monkeys.mp3`, not synthesized pads) and test mix balance.
-4. **Update `.agents/skills/huss-town/SKILL.md`** once the full R6 Blender episode workflow is verified end-to-end.
+The `*-source-chant` cuts of Cone Flipper and Parcel Flipper use those trims. The earlier Gemini v3 and local Kokoro chant cuts are comparison versions. An optional `chant.json` supplies a different recording. Music selection remains open. The mix accepts a local track and ducks it under the chant and floor crack.

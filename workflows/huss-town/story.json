@@ -1,13 +1,55 @@
-[
-  {"shot":"town","voice":"In this town, everybody goes dancing. Except me."},
-  {"shot":"training","voice":"I'm in my driveway. Flipping traffic cones."},
-  {"shot":"drill","voice":"Huss. Huss. Huss."},
-  {"shot":"collection","voice":"Small cone. Big cone. Fancy gold cone."},
-  {"shot":"hole","voice":"Then the dance floor cracked open."},
-  {"shot":"arrival","voice":"The whole town froze. I grabbed three cones."},
-  {"shot":"rescue","voice":"Huss. Huss. Huss."},
-  {"shot":"marked","voice":"Three throws. Dance floor saved."},
-  {"shot":"mayor","voice":"The mayor called me a hero."},
-  {"shot":"label","voice":"Then he asked where I got the cones."},
-  {"shot":"exit","voice":"His driveway."}
-]
+{
+  "prop": "cone",
+  "chant": "source",
+  "shots": [
+    {
+      "shot": "town",
+      "voice": "In this town, everybody goes dancing. Except me.",
+      "tempo": 1.3
+    },
+    {
+      "shot": "drill",
+      "voice": "Huss. Huss. Huss.",
+      "hold": 0.15
+    },
+    {
+      "shot": "training",
+      "voice": "I'm in my driveway. Flipping traffic cones.",
+      "tempo": 1.14
+    },
+    {
+      "shot": "collection",
+      "voice": "Small cone. Big cone. Fancy gold cone."
+    },
+    {
+      "shot": "hole",
+      "voice": "Then the dance floor cracked open.",
+      "hold": 0.22
+    },
+    {
+      "shot": "arrival",
+      "voice": "The whole town froze. I grabbed three cones."
+    },
+    {
+      "shot": "rescue",
+      "voice": "Huss. Huss. Huss."
+    },
+    {
+      "shot": "marked",
+      "voice": "Three throws. Dance floor saved."
+    },
+    {
+      "shot": "mayor",
+      "voice": "The mayor called me a hero."
+    },
+    {
+      "shot": "label",
+      "voice": "Then he asked where I got the cones."
+    },
+    {
+      "shot": "exit",
+      "voice": "His driveway.",
+      "hold": 0.65
+    }
+  ]
+}

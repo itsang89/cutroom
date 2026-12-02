@@ -31,7 +31,7 @@ Scope: **code-made motion graphics**, **editing real footage**, **voice / audio*
 | [3d-story](.agents/skills/3d-story/SKILL.md) | Zack D. Films-style 3D story with a twist | v2, 7.5/10 |
 | [voiced-chat](.agents/skills/voiced-chat/SKILL.md) | Voiced text-message drama + gameplay split-screen | v2, 8/10 |
 | [flat-mystery](.agents/skills/flat-mystery/SKILL.md) | Kurzgesagt-style flat-vector mystery | v1, 7/10 |
-| [huss-town](.agents/skills/huss-town/SKILL.md) | Block-avatar story with a repeated move and a payoff | Pilot |
+| [huss-town](.agents/skills/huss-town/SKILL.md) | Blender block-avatar story with chant-synced practice and payoff | Blender v1 |
 
 [verify-reel](.agents/skills/verify-reel/SKILL.md) checks an existing export with FFmpeg and FFprobe. The entire workflow lives in one skill file.
 
