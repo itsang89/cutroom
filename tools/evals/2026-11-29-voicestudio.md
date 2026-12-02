@@ -45,6 +45,7 @@ Cantonese scores assume six numbers in clip order, with "that is Mandarin" on cl
 - **VoiceStudio:** drop. No voice or ability found that its engines don't give without it. It adds easy installs, a headless API and licence gates. Dubbing and audiobooks were not tested, so the drop covers voice generation only.
 - **VoxCPM2:** beat Kokoro and Gemini on English news. One 14 s take only. Licence tag Apache-2.0 (upstream model card). Costs about 9.5 GB RAM and about 5 min per 15 s of audio on CPU. Call it directly with `pip install voxcpm`.
 - **Current tools stay:** WanLung (Cantonese), Gemini (character). Kokoro stays for speed until VoxCPM2 repeats the win.
+- **English repeat:** VoxCPM2 and Kokoro both scored 4/5 on a new script. Kokoro stays current and VoxCPM2 stays at **try**. [Repeat eval](2026-12-02-voxcpm2-english.md).
 
 Cost: USD 0.00 (local). Downloads: OmniVoice 3.3 GB + Whisper large-v3-turbo 1.6 GB, both in `$TMPDIR`.
 
